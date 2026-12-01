@@ -1,0 +1,328 @@
+# Staffroom: project brief for Claude Code
+
+> Working name: **Staffroom**. A personal all-in-one helper app for a UK secondary teacher.
+> This file is the source of truth for what we're building. Read it fully before starting any task,
+> and keep it updated when decisions change (add to the Decisions log at the bottom).
+
+---
+
+## 0. How this project is built (read first)
+
+- **The owner installs nothing.** No Node, no Rust, no local tools. All coding, building and testing happens
+  in **Claude Code on the web** (cloud sessions) working on this **GitHub repository**.
+- **Version 1 is an installable web app (PWA)**, hosted free on **GitHub Pages**, used in **Chrome or Edge**,
+  installed with the browser's "Install app" button so it gets its own window and icon.
+- **It will often run on a school-managed Windows laptop.** Assume: no admin rights, no installers,
+  possibly blocked sites, a browser profile that may be reset, and OneDrive (school account) available.
+  Everything must work within those limits.
+- **Deployment:** a GitHub Actions workflow builds the app and deploys to GitHub Pages on every push to `main`.
+  The owner checks each milestone on the live Pages URL.
+- **Later:** the same code gets wrapped as a desktop app with Tauri, built by GitHub Actions in the cloud
+  (the owner just downloads the installer). Design with this in mind: keep platform-specific code behind
+  small adapter modules (`src/platform/`).
+- **Repository is public** (free GitHub Pages needs that). So **never commit secrets, API keys,
+  personal data, timetables or school details.** Users' data lives only in their browser and their own cloud folder.
+
+## 1. Who this is for
+
+- **Owner and first user:** a UK secondary teacher (England) who teaches several year groups and subjects,
+  including KS3 ICT, GCSE and A level Computer Science, a vocational IT qualification and PSHE.
+  Some classes include many EAL and SEN pupils, so resources need an easy-language option.
+  Lessons are 60 minutes by default (make this a setting).
+- **Later, maybe:** friends and colleagues in any subject. So **nothing may be hard-coded to the owner**:
+  classes, subjects, specs, timetable and theme all come from settings and setup.
+- **Staff only.** Pupils never install, sign in to or use the app. They only see what is on the board or exported.
+- **Never add personal details to this repo:** no names, school name, class lists, timetables or locations.
+
+## 2. Product in one paragraph
+
+An installable web app that brings planning, resources, presenting and admin into one place. It works offline,
+uses AI to **draft** (never decide), and looks however the teacher wants: the app and every exported resource
+are fully themeable. It keeps itself up to date (bank holidays now, spec changes later) whenever the device is online.
+
+## 3. Non-negotiable rules
+
+1. **No pupil data, ever.** No fields for pupil names, pupil work, per-pupil grades, photos or anything
+   identifying. Classes are codes (e.g. `10D`, `12CS`). Mark tracking is class-level averages per topic only.
+   If a feature seems to need pupil data, stop and ask.
+2. **Only topic and spec text goes to AI.** Never send notes, class codes, timetable, calendar contents or
+   anything personal. Every AI call goes through one `sanitiseForAI()` gate, with unit tests.
+3. **AI output is always a draft**, labelled "AI draft" until the teacher approves it. Never auto-send anything.
+4. **Never invent curriculum content.** Spec points come only from JSON files in `public/data/specs/` that the
+   owner supplies from official exam board documents. If one is missing, say so; don't make one up.
+5. **Only legal images.** Use bundled icon sets or free-licence images with the credit stored and added
+   automatically. Never hotlink random web images.
+6. **Board-safe presenting.** Nothing private (notes, app menus, other windows' content) is shown on the board view.
+7. **Offline first.** Everything except AI and update checks works with no internet (service worker + local storage).
+8. **British English** in all UI text and generated content.
+9. **Accessible:** keyboard navigable, visible focus, WCAG AA contrast, touch targets of 44px or more
+   (56px or more in board views), never colour alone for status.
+10. **No secrets in the repo.** API keys are entered by the user in the app and stored only in their browser.
+
+## 4. Tech stack (version 1, web)
+
+- **React + TypeScript + Vite**, built as a **PWA** (vite-plugin-pwa or a hand-written service worker and manifest).
+- **State:** Zustand.
+- **Local storage:** IndexedDB via **Dexie**. Request persistent storage (`navigator.storage.persist()`).
+- **Styling:** CSS custom properties for every design token (see §7). **No hard-coded colours, fonts or radii in
+  components.** CSS Modules or plain CSS.
+- **Exports (all in the browser):** PptxGenJS (PowerPoint), the `docx` package (Word), PDF via a print window.
+- **Import of old resources:** JSZip to read .pptx and .docx (text and images); pdf.js for PDFs. Folder import via
+  `showDirectoryPicker()` with an `<input webkitdirectory>` fallback.
+- **Tests:** Vitest + React Testing Library. Test data, sync, sanitiser, scheduling and export logic.
+- **CI/CD:** GitHub Actions: lint + test on every pull request; build and deploy to GitHub Pages on `main`.
+- **Browser target:** current Chrome and Edge on Windows (the school laptop). Other browsers are nice to have.
+
+Before adding any dependency, say what it's for and check it's maintained. Prefer fewer dependencies.
+
+## 5. Folder structure (target)
+
+```
+staffroom/
+  CLAUDE.md
+  .github/workflows/      # ci.yml (lint/test), deploy.yml (Pages), update-data.yml (§10)
+  public/
+    manifest.webmanifest
+    data/
+      specs/              # spec JSON supplied by the owner
+      presets/            # built-in theme presets
+      bank-holidays.json  # refreshed by the update robot (§10)
+    icons/                # bundled, licence-checked icon sets
+  src/
+    app/                  # shell, routing, layout, notifications
+    platform/             # adapters: storage, files, notifications, displays (web now, Tauri later)
+    features/
+      today/  planner/  library/  themes/  present/
+      emergency/  feedback/  setup/  settings/
+    ai/                   # provider layer, sanitiser, prompts, schemas
+    export/               # pptx, docx, pdf builders (theme-aware)
+    sync/                 # backup and restore to the user's cloud folder
+    data/                 # Dexie schema, migrations, repositories
+    ui/                   # shared components
+```
+
+## 6. Data model (first version)
+
+Keep it simple; add Dexie migrations when it changes.
+
+- **settings**: firstName, role, phase, subjects[], workingHours {start, end}, stopWorkingTime, morningBriefTime,
+  emailProvider ("outlook" | "gmail"), aiProviders[], appThemeId, defaultResourceThemeId, timetableMode
+  ("weekly" | "weekAB"), weekAStartDate, bankHolidayRegion.
+- **classes**: id, code, yearGroup, subject, specId?, resourceThemeId?, colour.
+- **timetable_slots**: id, week ("A" | "B" | "both"), day (1–5), period, start, end, classId?, room?,
+  type ("lesson" | "duty" | "meeting" | "free").
+- **calendar_events**: id, title, start, end, source ("ics" | "manual" | "bankHoliday"),
+  kind ("term" | "holiday" | "inset" | "deadline" | "meeting" | "other").
+- **lessons**: id, classId, date, period, title, specPointIds[], resourceIds[], status
+  ("planned" | "ready" | "taught"), nextTimeNote?.
+- **resources**: id, type ("slides" | "worksheet" | "feedback" | "emergency" | "other"), title, tags[], classIds[],
+  topic, specPointIds[], themeId, content (JSON), sourceFileName?, version, createdAt, updatedAt, aiDraft,
+  imageCredits[]. Large binaries (images, original files) go in a separate `files` table as Blobs.
+- **tasks**: id, title, due?, done, linkedLessonId?.
+- **specs** (read-only, from `public/data/specs/*.json`): id, board, qualification, code, version,
+  points [{id, ref, title, parentRef?}].
+- **themes**: see §7.
+
+No table may contain pupil-level data.
+
+## 7. Theming (heavy customisation is a core feature)
+
+Two layers: **app theme** (how Staffroom looks) and **resource themes / theme kits** (how exported slides and
+worksheets look; can differ per class or key stage). Both use one token schema:
+
+```json
+{
+  "id": "plum-olive",
+  "name": "Calm (Plum & Olive)",
+  "mode": "light",
+  "colours": {
+    "dark": "#3E1A40", "primary": "#5B2A5E", "primaryTint": "#EADFEB",
+    "accent": "#6B7A2E", "accentLight": "#C9D38E",
+    "paper": "#F7F6F3", "surface": "#FFFFFF", "text": "#241B26", "muted": "#5E5563",
+    "border": "#E4DDE5", "warn": "#7A4A00", "warnBg": "#FFF1DB"
+  },
+  "fonts": { "heading": "Lexend", "body": "Lexend", "slide": "Lexend" },
+  "shape": { "radius": 16, "radiusSmall": 10, "borderWidth": 1, "shadow": "none" },
+  "density": "comfortable",
+  "graphics": { "iconSet": "line", "illustrations": "none", "decoration": "rings" },
+  "headings": "numbered-dot",
+  "motion": true
+}
+```
+
+- **Presets** (`public/data/presets/`): Calm (Plum & Olive, default), Clean & sleek (Inter, black and white,
+  sharp), Warm & friendly (Nunito, peach and teal, very rounded), Bold & playful (Space Grotesk, bright blocks,
+  thick borders), Classic academic (Source Serif 4, navy and cream), Dark focus (DM Sans, dark mode).
+- **Fonts:** Google Fonts **self-hosted in the build** for the presets (works offline and if Google is blocked);
+  any other Google Font fetched and cached on demand; uploaded font files stored in IndexedDB. Mark
+  readability-friendly fonts (Lexend, Atkinson Hyperlegible, OpenDyslexic).
+- **Theme studio:** edit every token with a live slide and worksheet preview; import and export theme kits
+  as `.staffroom-theme` JSON files.
+- **Contrast checker:** warn on WCAG AA failures, and when colours that must be told apart are too close in
+  lightness (colour-blind safety).
+- **Later:** "describe a theme" (AI → tokens) and "feed one in" (extract palette and fonts from a .pptx, image or logo).
+- **Owner's default resource style:** fun for teens but not babyish, calm, colour-blind friendly, consistent
+  across every resource. **No plain headings in boxes**: headings sit on the page with a numbered accent dot.
+  Soft concentric rings as decoration.
+
+## 8. AI provider layer
+
+- One interface: `generate({ task, input, schema? }) → draft`.
+- Providers are **OpenAI-compatible endpoints** configured in settings: name, baseUrl, apiKey, model, enabled, priority.
+  Ship ready-made entries the user just pastes a key into (Google Gemini via its OpenAI-compatible endpoint,
+  Groq, OpenRouter), plus "Custom" (e.g. the owner's **freellmapi**).
+- **Fallback:** on HTTP 429, timeout or error, try the next provider. Show which provider answered.
+- **Browser realities:** calls go straight from the browser, so the provider must allow CORS. Test each preset.
+  If one blocks CORS, document it and (later) route it through a tiny free Cloudflare Worker relay.
+  Note: a public HTTPS site calling `http://localhost` (e.g. freellmapi on the owner's own laptop) may be blocked
+  by the browser; treat freellmapi as "works on the owner's own laptop if allowed", and don't depend on it
+  on the school laptop.
+- **Keys** are stored only in IndexedDB on that device, never synced, never in backups, never in the repo.
+  Settings has "Remove all keys".
+- **Everything goes through `sanitiseForAI()`.**
+- Ask for **structured JSON** with a schema per task; validate; retry once if invalid; then a friendly error.
+- Cache results by (task + input hash).
+- No AI available: AI features say "Needs internet and an AI key"; everything else works.
+
+## 9. Sync and backup (decided)
+
+- The user picks a folder inside their **own OneDrive or Google Drive** (on the school laptop, the synced
+  OneDrive folder) using `showDirectoryPicker()`. Store the folder handle in IndexedDB and re-request
+  permission when the browser asks (it may ask once per session; make that a single friendly click).
+- **Version 1:** automatic backup (all data except API keys) as a single `staffroom-backup-YYYY-MM-DD.json`
+  plus a `files/` folder, on first open each day and from a "Back up now" button; keep the last 14.
+  **Restore** in one step from Settings or the setup wizard ("I've used Staffroom before").
+- Because a school laptop's browser profile can be wiped, **backups are essential, not optional**: nag gently
+  if there's no backup folder or the last backup is over 2 days old.
+- **Later:** live sync across devices (change log + last-write-wins with conflict prompt), phone access via the
+  Microsoft Graph / Google Drive APIs.
+
+## 10. Live data (whenever online)
+
+- **Update robot (version 1):** a scheduled GitHub Actions workflow (`update-data.yml`, weekly plus manual run)
+  downloads `https://www.gov.uk/bank-holidays.json` and commits it to `public/data/bank-holidays.json`, then
+  redeploys. The app reads it from its own site (no CORS problems) and caches it for offline use.
+  The robot's own commits keep scheduled workflows active (GitHub pauses them after 60 days of no activity
+  on public repos).
+- **School calendar:** v1 imports an `.ics` **file** the user downloads from the school calendar
+  (fetching a calendar URL from the browser is usually blocked by CORS). Later: URL import via a relay.
+- **Later:** the robot also checks exam board spec pages and GOV.UK guidance and publishes "what changed"
+  files; the app shows changes for approval, never applying them silently.
+
+## 11. Version 1 scope
+
+### Core app
+1. **Setup wizard** (6 steps, all skippable, editable later): welcome (first name, role; plus "Restore from
+   backup") → what you teach → specs (tick from available spec files) → classes and calendar (class codes,
+   timetable grid with Week A/B, .ics file import) → make it yours (app preset + resource theme) → connect
+   (AI providers with a "show me how to get a free key" guide, Outlook or Gmail, backup folder). Finish → Today.
+2. **Today hub:** greeting, today's lessons with status, duties, to-dos, "stop working at" chip, quick links
+   (Outlook web or Gmail, Google Classroom, Teams; open in a new tab), "what's changed" panel; widgets can be
+   reordered and hidden.
+3. **Planner:** week view (Week A/B aware), term dates, holidays, INSET, bank holidays; add lessons, tasks and
+   deadlines; link resources to lessons. No lessons shown on holidays or INSET days.
+4. **Library:** import a file or a **whole folder** of .pptx, .docx and .pdf (extract text and thumbnails);
+   tags, class, topic, spec point; search; favourites; version history; duplicate detection.
+5. **Themes:** engine, six presets, theme studio (§7).
+6. **Presenter mode:**
+   - Presenter view (laptop) shows current and next slide, notes, timer and tools; **pupil view** opens in a
+     separate window.
+   - Use the **Window Management API** (Chrome/Edge) when permitted to place the pupil view full screen on the
+     second display; otherwise open it as a window the user drags to the board and presses F11.
+   - Duplicate or single-screen mode: full-screen lesson, hideable toolbar, notes never shown.
+   - The pupil view never shows menus, notes or app chrome. Show a one-time tip to turn on Windows
+     "Do not disturb" while presenting (a web app can't silence system notifications).
+   - Board tools: timer, random teams by number, "show me 3·2·1" mini-whiteboard screen, reveal answer.
+7. **Exports:** slides to .pptx, worksheets to .docx and PDF, all using the chosen resource theme.
+8. **PWA:** installable, offline, update prompt ("New version ready, reload").
+
+### Starred features (build in this order)
+1. **Emergency lesson button** (on Today and in presenter mode). Input: class and topic, pre-filled from the
+   current timetable slot and planned lesson. Output in seconds: a **no-tech** 60-minute plan (do-now, main
+   paired/group task, plenary) with teacher instructions and timings, shown on screen and exportable.
+   **Must work offline:** a built-in bank of generic no-tech templates (card sort, diamond 9, think-pair-share,
+   5-4-3-2-1 recall, quiz-quiz-trade, odd one out) filled with the topic's keywords; AI improves it when online.
+2. **Whole-class feedback.** Input: class, assessment name, topic, common mistakes and strengths as short
+   bullets (**no pupil names**). Output: a themed slide and sheet with what went well, misconceptions with
+   corrections, a model answer, and 2–3 "fix it" tasks. Editable before export.
+3. **Morning brief.** Shown as a **card at the top of Today the first time the app opens each school day**, plus
+   a browser notification at the set time **if the app is open** (default 07:30, school days only, never in
+   holidays): today's lessons, duties, anything not ready, deadlines in the next 3 days. Explain in Settings
+   how to make the app open at sign-in if the browser offers it.
+4. **End-of-day wrap-up.** At the "stop working" time on school days (card + notification if open): tomorrow's
+   lessons and what's missing, a one-click "make it" for each, and a prompt to add "next time" notes for today.
+
+### Not in version 1 (backlog, rough priority)
+Desktop app via Tauri (built in GitHub Actions), lesson generator (full) and modernise-a-PowerPoint,
+differentiation (EAL/SEN and stretch), questions and topic practice papers with mark schemes, smart starters,
+board quiz with phone remote, spec tracker and scheme of work builder, cover work generator, out-of-office drafting,
+class-level mark tracker, evidence portfolio, observation prep, workload tracker, wins folder, CPD log,
+research nuggets, comment bank builder, exemplar bank, email templates, letter translation, meeting notes →
+actions, policy finder, trip helper, entry screens, behaviour script cards, video → questions, resource
+accessibility checker, subject packs (Computing first: Python challenges via Pyodide, OCR pseudocode converter,
+trace tables, unplugged activities), print list, command bar, voice notes, phone layout, live sync, spec-change
+robot, sharing (file export/import, department folder, community library), HoD overview, "describe a theme",
+"feed one in".
+
+## 12. Milestones and acceptance checks
+
+One milestone per session or pull request. At the end of each: run tests, make sure the Pages build deploys,
+summarise what changed in plain English, list assumptions, and tell the owner exactly what to click to check it
+on the live site.
+
+- **M0 Scaffold + deploy:** Vite + React + TS app, PWA manifest, CI and Pages deploy workflows. ✅ when the
+  live Pages URL shows a "Hello, Staffroom" page that installs as an app.
+- **M1 Data + settings:** Dexie schema and repositories, settings screen. ✅ when data survives closing the app.
+- **M2 Theme engine:** tokens as CSS variables, six presets with self-hosted fonts, live switching, contrast
+  checker. ✅ when switching presets restyles everything and a grep finds no hard-coded colours in components.
+- **M3 Backup + restore** to a chosen folder. ✅ when clearing site data then restoring brings everything back.
+- **M4 Setup wizard.** ✅ when a brand-new user reaches a populated Today screen.
+- **M5 Planner + calendar:** Week A/B timetable, .ics file import, update robot for bank holidays.
+  ✅ when holidays and INSET show correctly with no lessons on them.
+- **M6 Today hub.** ✅ when everything on it comes from real data.
+- **M7 Library + import.** ✅ when importing a folder of 20 files works without freezing.
+- **M8 AI layer:** providers, fallback, sanitiser tests, JSON validation, cache. ✅ when a failing provider
+  falls back automatically, and an offline device shows the friendly message.
+- **M9 Exports + theme studio.** ✅ when the same content exports in two presets and looks clearly different.
+- **M10 Presenter mode.** ✅ when tested with a second screen (Extend) and in duplicate mode, with nothing
+  private visible on the pupil view.
+- **M11 Emergency lesson** (offline first). ✅ when it works with wifi off.
+- **M12 Whole-class feedback.**
+- **M13 Morning brief + end-of-day wrap-up.** ✅ when they appear on school days only, at the right times.
+
+## 13. UI and design guidelines
+
+- Left sidebar navigation (option for top navigation), cards using token radius, roomy by default.
+- Default type: Lexend; body 16px; captions 13px; never below 12px.
+- Status always uses an icon, a word and colour together ("✓ Ready", "! Needs EAL version").
+- Board views: very large type (questions 48px or more), 56px+ touch targets, high contrast.
+- Empty states explain what to do next. Errors are friendly and say how to fix them.
+- No emoji as icons; use the bundled line icon set.
+- Plain, warm, short copy. No jargon.
+
+## 14. How to work with me (the owner)
+
+- I'm a teacher, not a developer, and I install nothing. You do all building and testing in your cloud session.
+  At the end of each task, explain briefly in plain English what you did and how to check it on the live site.
+- Work in **small, testable steps**: one milestone per pull request with a clear description. I merge it, and
+  the site updates.
+- Ask before: adding big dependencies, breaking changes to the data model, or anything touching the
+  no-pupil-data, AI or no-secrets rules.
+- Don't build backlog features unless I ask.
+- Keep this file updated: add decisions to the log below.
+
+## 15. Decisions log
+
+- 2026-11: Personal use first; built so friends and colleagues can try it later (nothing hard-coded).
+- 2026-11: Staff only. No pupil data. Board quiz uses teams on mini-whiteboards, not pupil devices.
+- 2026-11: Backup (and later sync) through the user's own OneDrive or Google Drive folder.
+- 2026-11: Only legal, credited images in generated resources.
+- 2026-11: Board-safe presenting: nothing private on the pupil view.
+- 2026-11: Version 1 = core app + emergency lesson, whole-class feedback, morning brief, end-of-day wrap-up.
+  Evidence portfolio later.
+- 2026-12: Repository is public; this file is kept free of personal details.
+- 2026-11: **No-install route:** built with Claude Code on the web, public GitHub repo, hosted on GitHub Pages,
+  installable web app for Chrome/Edge; often used on a school-managed laptop. Desktop app (Tauri) later,
+  built in GitHub Actions.
+- 2026-11: AI via user-supplied free keys (Gemini, Groq, OpenRouter) with fallback; freellmapi as an optional
+  custom provider on the owner's own laptop.
