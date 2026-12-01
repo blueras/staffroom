@@ -1,28 +1,29 @@
-import { useEffect, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import styles from './App.module.css'
 import { UpdatePrompt } from './UpdatePrompt'
 import { useHashRoute, type Route } from './useHashRoute'
 import { TodayPage } from '../features/today/TodayPage'
-import { SetupWizard } from '../features/setup/SetupWizard'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { useSettingsStore } from '../features/settings/settingsStore'
-import { ThemesPage } from '../features/themes/ThemesPage'
 import { ThemeApplier } from '../features/themes/ThemeApplier'
 import { useThemeStore } from '../features/themes/themeStore'
 import { BackupBanner } from '../sync/BackupBanner'
 import { PlannerPage } from '../features/planner/PlannerPage'
-import { TimetablePage } from '../features/planner/TimetablePage'
-import { CalendarPage } from '../features/planner/CalendarPage'
 import { usePlannerStore } from '../features/planner/plannerStore'
 import { useAiStore } from '../ai/aiStore'
-import { LibraryPage } from '../features/library/LibraryPage'
 import { useLibraryStore } from '../features/library/libraryStore'
 import { BoardPage } from '../features/present/BoardPage'
-import { PresenterPage } from '../features/present/PresenterPage'
-import { EmergencyPage } from '../features/emergency/EmergencyPage'
-import { FeedbackPage } from '../features/feedback/FeedbackPage'
 import { useBriefNotifications } from '../features/brief/useBriefNotifications'
 import { useBackupStore } from '../sync/backupStore'
+
+const LibraryPage = lazy(() => import('../features/library/LibraryPage').then((m) => ({ default: m.LibraryPage })))
+const PresenterPage = lazy(() => import('../features/present/PresenterPage').then((m) => ({ default: m.PresenterPage })))
+const EmergencyPage = lazy(() => import('../features/emergency/EmergencyPage').then((m) => ({ default: m.EmergencyPage })))
+const FeedbackPage = lazy(() => import('../features/feedback/FeedbackPage').then((m) => ({ default: m.FeedbackPage })))
+const ThemesPage = lazy(() => import('../features/themes/ThemesPage').then((m) => ({ default: m.ThemesPage })))
+const SetupWizard = lazy(() => import('../features/setup/SetupWizard').then((m) => ({ default: m.SetupWizard })))
+const CalendarPage = lazy(() => import('../features/planner/CalendarPage').then((m) => ({ default: m.CalendarPage })))
+const TimetablePage = lazy(() => import('../features/planner/TimetablePage').then((m) => ({ default: m.TimetablePage })))
 
 const NAV: { route: Route; label: string }[] = [
   { route: 'today', label: 'Today' },
@@ -83,7 +84,9 @@ export function App() {
     return (
       <>
         {status === 'ready' && <ThemeApplier />}
-        <main>{status === 'ready' ? page : <p role="status">Loading…</p>}</main>
+        <main>
+          <Suspense fallback={<p role="status">Loading…</p>}>{status === 'ready' ? page : <p role="status">Loading…</p>}</Suspense>
+        </main>
       </>
     )
   }
@@ -118,7 +121,7 @@ export function App() {
           </p>
         )}
         {status === 'ready' && route !== 'setup' && <BackupBanner />}
-        {status === 'ready' && page}
+        <Suspense fallback={<p role="status">Loading…</p>}>{status === 'ready' && page}</Suspense>
       </main>
       {status === 'ready' && <ThemeApplier />}
       <UpdatePrompt />

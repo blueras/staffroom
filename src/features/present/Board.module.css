@@ -9,13 +9,15 @@
 .surface {
   position: absolute;
   inset: 0;
+  container-type: size;
   display: grid;
   place-items: center;
   background: var(--colour-paper);
 }
 
+/* Fits the surface it's in (the whole board, or the small mirror in presenter view). */
 .slideWrap {
-  width: min(100vw, calc(100vh * 16 / 9));
+  width: min(100cqw, calc(100cqh * 16 / 9));
 }
 
 .slideWrap > div {
@@ -40,7 +42,7 @@
 .toolTitle {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: max(6vh, 48px);
+  font-size: max(6cqh, 24px);
   color: var(--colour-primary);
 }
 
@@ -55,17 +57,17 @@
 }
 
 .timer {
-  font-size: 34vh;
+  font-size: 34cqh;
   color: var(--colour-primary);
 }
 
 .timerDone {
-  font-size: 18vh;
+  font-size: 18cqh;
   color: var(--colour-warn);
 }
 
 .showme {
-  font-size: 40vh;
+  font-size: 40cqh;
   color: var(--colour-accent);
 }
 
@@ -74,10 +76,10 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(28vw, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(28cqw, 1fr));
   gap: 2vh 3vw;
-  width: 90vw;
-  font-size: max(4.5vh, 32px);
+  width: 90cqw;
+  font-size: max(4.5cqh, 16px);
 }
 
 .teams li {

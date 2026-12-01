@@ -1,6 +1,18 @@
 /** "What's new" entries shown on Today after an update. Newest first. Plain, short, British English. */
 export const CHANGELOG: { version: string; items: string[] }[] = [
   {
+    version: '0.9.0',
+    items: [
+      'Emergency lesson: a no-tech plan in seconds, even offline.',
+      'Whole-class feedback slides and sheets.',
+      'Morning brief and end-of-day wrap-up on school days.',
+      'Library: import your PowerPoints, Word files and PDFs, even a whole folder.',
+      'Presenter mode with a pupil view and board tools.',
+      'Export to PowerPoint, Word and PDF in your theme.',
+      'Optional AI helpers with free keys.',
+    ],
+  },
+  {
     version: '0.4.0',
     items: [
       'Today page: your lessons, duties, to-dos and what’s coming up, all in one place.',

@@ -22,6 +22,7 @@
 }
 
 .field {
+  min-width: 0;
   display: grid;
   gap: var(--space-1);
   font-weight: 600;
@@ -30,6 +31,8 @@
 .field input:not([type='checkbox'], [type='radio'], [type='range'], [type='file'], [type='color']),
 .field select,
 .field textarea {
+  min-width: 0;
+  max-width: 100%;
   min-height: var(--touch-target);
   padding: var(--space-2) var(--space-3);
   font: inherit;
