@@ -5,9 +5,13 @@ import { useHashRoute, type Route } from './useHashRoute'
 import { HomePage } from '../features/home/HomePage'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { useSettingsStore } from '../features/settings/settingsStore'
+import { ThemesPage } from '../features/themes/ThemesPage'
+import { ThemeApplier } from '../features/themes/ThemeApplier'
+import { useThemeStore } from '../features/themes/themeStore'
 
 const NAV: { route: Route; label: string }[] = [
   { route: 'home', label: 'Home' },
+  { route: 'themes', label: 'Themes' },
   { route: 'settings', label: 'Settings' },
 ]
 
@@ -15,10 +19,15 @@ export function App() {
   const route = useHashRoute()
   const status = useSettingsStore((s) => s.status)
   const load = useSettingsStore((s) => s.load)
+  const loadThemes = useThemeStore((s) => s.load)
 
   useEffect(() => {
-    void load()
-  }, [load])
+    void load().then(() => {
+      if (useSettingsStore.getState().status === 'ready') void loadThemes()
+    })
+  }, [load, loadThemes])
+
+  const page = route === 'settings' ? <SettingsPage /> : route === 'themes' ? <ThemesPage /> : <HomePage />
 
   return (
     <div className={styles.shell}>
@@ -49,8 +58,9 @@ export function App() {
             window instead.
           </p>
         )}
-        {status === 'ready' && (route === 'settings' ? <SettingsPage /> : <HomePage />)}
+        {status === 'ready' && page}
       </main>
+      {status === 'ready' && <ThemeApplier />}
       <UpdatePrompt />
     </div>
   )

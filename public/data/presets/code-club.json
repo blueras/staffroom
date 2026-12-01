@@ -1,0 +1,41 @@
+{
+  "id": "code-club",
+  "name": "Code club",
+  "description": "Terminal-style dark theme for Computing lessons.",
+  "mode": "dark",
+  "colours": {
+    "paper": "#0D1117",
+    "surface": "#161B22",
+    "text": "#E6EDF3",
+    "muted": "#9DA7B3",
+    "border": "#30363D",
+    "primary": "#7EE787",
+    "dark": "#E6FFE9",
+    "primaryTint": "#1F3A26",
+    "accent": "#4C9BF5",
+    "accentLight": "#1B3A5C",
+    "warn": "#FFC46B",
+    "warnBg": "#3A2A0F"
+  },
+  "fonts": {
+    "heading": "JetBrains Mono",
+    "body": "Inter",
+    "slide": "Inter"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 8,
+    "radiusSmall": 6,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "none"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 16
+}

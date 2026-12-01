@@ -26,6 +26,8 @@ export interface Settings {
   timetableMode: TimetableMode
   weekAStartDate?: string // ISO date, e.g. "2026-09-07"
   bankHolidayRegion: BankHolidayRegion
+  /** Google Fonts the user added by name; fetched once, then cached for offline use. */
+  extraGoogleFonts: string[]
   updatedAt: string
 }
 
@@ -112,4 +114,13 @@ export interface Task {
   due?: string
   done: boolean
   linkedLessonId?: string
+}
+
+/** A font file the user uploaded (only fonts they are allowed to use). */
+export interface UploadedFont {
+  id: string
+  family: string
+  fileName: string
+  blob: Blob
+  createdAt: string
 }

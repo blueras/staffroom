@@ -1,0 +1,41 @@
+{
+  "id": "plum-olive",
+  "name": "Calm (Plum & Olive)",
+  "description": "Soft plum and olive. Calm, friendly and easy on the eyes.",
+  "mode": "light",
+  "colours": {
+    "paper": "#F7F6F3",
+    "surface": "#FFFFFF",
+    "text": "#241B26",
+    "muted": "#5E5563",
+    "border": "#E4DDE5",
+    "primary": "#5B2A5E",
+    "dark": "#3E1A40",
+    "primaryTint": "#EADFEB",
+    "accent": "#6B7A2E",
+    "accentLight": "#C9D38E",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Lexend",
+    "body": "Lexend",
+    "slide": "Lexend"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 16,
+    "radiusSmall": 10,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 0
+}

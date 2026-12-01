@@ -16,3 +16,14 @@
   background: var(--colour-accent);
   box-shadow: 0 0 0 0.18em var(--colour-accent-light);
 }
+
+:global(html[data-headings='plain']) .dot,
+:global(html[data-headings='underline']) .dot {
+  display: none;
+}
+
+:global(html[data-headings='underline']) .heading {
+  display: inline-flex;
+  padding-bottom: var(--space-2);
+  border-bottom: 0.12em solid var(--colour-accent);
+}

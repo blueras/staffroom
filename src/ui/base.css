@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+html {
+  /* rem units follow the theme's text size */
+  font-size: var(--font-size-body);
+}
+
 html,
 body {
   margin: 0;
@@ -11,11 +16,26 @@ body {
 }
 
 body {
-  background: var(--colour-paper);
+  background-color: var(--colour-paper);
   color: var(--colour-text);
   font-family: var(--font-body);
   font-size: var(--font-size-body);
   line-height: 1.5;
+}
+
+/* Background decoration chosen in the theme */
+html[data-decoration='rings'] body {
+  background-image:
+    radial-gradient(circle at 100% 0, transparent 0 140px, var(--colour-primary-tint) 141px 143px, transparent 144px),
+    radial-gradient(circle at 100% 0, transparent 0 210px, var(--colour-primary-tint) 211px 213px, transparent 214px),
+    radial-gradient(circle at 100% 0, transparent 0 280px, var(--colour-primary-tint) 281px 283px, transparent 284px);
+  background-attachment: fixed;
+}
+
+html[data-decoration='dots'] body {
+  background-image: radial-gradient(var(--colour-border) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+  background-attachment: fixed;
 }
 
 h1,
@@ -25,9 +45,26 @@ h3 {
   line-height: 1.2;
 }
 
+a {
+  color: var(--colour-primary);
+}
+
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: 2px;
+}
+
+html {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+html[data-motion='off'] *,
+html[data-motion='off'] *::before,
+html[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

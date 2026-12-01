@@ -1,0 +1,41 @@
+{
+  "id": "ocean",
+  "name": "Ocean",
+  "description": "Sea blue with a sunny orange accent. Colour-blind friendly.",
+  "mode": "light",
+  "colours": {
+    "paper": "#F3F8FA",
+    "surface": "#FFFFFF",
+    "text": "#132530",
+    "muted": "#4F616B",
+    "border": "#D6E4EA",
+    "primary": "#0B4F6C",
+    "dark": "#06324A",
+    "primaryTint": "#D8EBF3",
+    "accent": "#B85600",
+    "accentLight": "#FFD6AD",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Work Sans",
+    "body": "Work Sans",
+    "slide": "Work Sans"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 12,
+    "radiusSmall": 8,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 7
+}

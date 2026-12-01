@@ -8,7 +8,9 @@ import type {
   StoredFile,
   Task,
   TimetableSlot,
+  UploadedFont,
 } from './types'
+import type { Theme } from '../features/themes/types'
 
 /**
  * The on-device database (IndexedDB via Dexie).
@@ -24,6 +26,8 @@ export class StaffroomDB extends Dexie {
   resources!: Table<Resource, string>
   files!: Table<StoredFile, string>
   tasks!: Table<Task, string>
+  themes!: Table<Theme, string>
+  fonts!: Table<UploadedFont, string>
 
   constructor(name = 'staffroom') {
     super(name)
@@ -36,6 +40,11 @@ export class StaffroomDB extends Dexie {
       resources: 'id, type, title, *tags, *classIds, topic, updatedAt',
       files: 'id',
       tasks: 'id, due, done, linkedLessonId',
+    })
+    // v2 (M2): the user's own themes and uploaded font files.
+    this.version(2).stores({
+      themes: 'id, name, updatedAt',
+      fonts: 'id, family',
     })
   }
 }

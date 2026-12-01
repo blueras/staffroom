@@ -1,0 +1,41 @@
+{
+  "id": "soft-pastel",
+  "name": "Soft pastel",
+  "description": "Gentle lavender and mint.",
+  "mode": "light",
+  "colours": {
+    "paper": "#FAF7FF",
+    "surface": "#FFFFFF",
+    "text": "#251F33",
+    "muted": "#5D5670",
+    "border": "#E6E0F2",
+    "primary": "#4B3C8C",
+    "dark": "#2F2563",
+    "primaryTint": "#ECE6FA",
+    "accent": "#247C6B",
+    "accentLight": "#BFE8DC",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Quicksand",
+    "body": "Quicksand",
+    "slide": "Quicksand"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 20,
+    "radiusSmall": 12,
+    "borderWidth": 1,
+    "shadow": "soft"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 11
+}

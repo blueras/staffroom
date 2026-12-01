@@ -1,0 +1,41 @@
+{
+  "id": "editorial",
+  "name": "Editorial",
+  "description": "Magazine style: elegant serif headings, wine and green.",
+  "mode": "light",
+  "colours": {
+    "paper": "#FAF8F5",
+    "surface": "#FFFFFF",
+    "text": "#1E1A1B",
+    "muted": "#5C5557",
+    "border": "#E6E0DD",
+    "primary": "#8B1E3F",
+    "dark": "#5C1229",
+    "primaryTint": "#F6E1E7",
+    "accent": "#3C7C66",
+    "accentLight": "#CFE5DC",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Playfair Display",
+    "body": "Lora",
+    "slide": "Playfair Display"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 4,
+    "radiusSmall": 4,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "underline",
+  "motion": true,
+  "order": 17
+}

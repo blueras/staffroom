@@ -1,0 +1,41 @@
+{
+  "id": "easy-reading",
+  "name": "Easy reading",
+  "description": "Cream paper, a dyslexia-friendly font and lots of space.",
+  "mode": "light",
+  "colours": {
+    "paper": "#FDF6E3",
+    "surface": "#FFFBF0",
+    "text": "#262626",
+    "muted": "#55524A",
+    "border": "#E6DCC3",
+    "primary": "#2D487A",
+    "dark": "#1C2F52",
+    "primaryTint": "#E1E8F4",
+    "accent": "#A55E00",
+    "accentLight": "#F2D9A6",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "OpenDyslexic",
+    "body": "OpenDyslexic",
+    "slide": "OpenDyslexic"
+  },
+  "textSize": 18,
+  "shape": {
+    "radius": 12,
+    "radiusSmall": 8,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "roomy",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "none"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 10
+}

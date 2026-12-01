@@ -1,0 +1,41 @@
+{
+  "id": "dark-focus",
+  "name": "Dark focus",
+  "description": "Dark mode for low light and late-night planning.",
+  "mode": "dark",
+  "colours": {
+    "paper": "#121417",
+    "surface": "#1C1F24",
+    "text": "#ECEEF1",
+    "muted": "#A9B0BA",
+    "border": "#2E333B",
+    "primary": "#7AA2F7",
+    "dark": "#E6ECFF",
+    "primaryTint": "#2A3550",
+    "accent": "#F3C97B",
+    "accentLight": "#5C4A1F",
+    "warn": "#FFC46B",
+    "warnBg": "#3A2A0F"
+  },
+  "fonts": {
+    "heading": "DM Sans",
+    "body": "DM Sans",
+    "slide": "DM Sans"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 14,
+    "radiusSmall": 8,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 5
+}

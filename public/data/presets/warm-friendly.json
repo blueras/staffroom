@@ -1,0 +1,41 @@
+{
+  "id": "warm-friendly",
+  "name": "Warm & friendly",
+  "description": "Peach and teal with very rounded corners.",
+  "mode": "light",
+  "colours": {
+    "paper": "#FFF6EF",
+    "surface": "#FFFFFF",
+    "text": "#2B211C",
+    "muted": "#6A5A50",
+    "border": "#F1DED0",
+    "primary": "#0B5353",
+    "dark": "#073B3B",
+    "primaryTint": "#D7EEEC",
+    "accent": "#B8521F",
+    "accentLight": "#FFD2B8",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Nunito",
+    "body": "Nunito",
+    "slide": "Nunito"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 24,
+    "radiusSmall": 16,
+    "borderWidth": 1,
+    "shadow": "soft"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 2
+}

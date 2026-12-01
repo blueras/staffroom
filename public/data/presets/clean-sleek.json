@@ -1,0 +1,41 @@
+{
+  "id": "clean-sleek",
+  "name": "Clean & sleek",
+  "description": "Black and white with sharp corners. Nothing extra.",
+  "mode": "light",
+  "colours": {
+    "paper": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "text": "#111111",
+    "muted": "#555555",
+    "border": "#DDDDDD",
+    "primary": "#111111",
+    "dark": "#000000",
+    "primaryTint": "#EDEDED",
+    "accent": "#5C5C5C",
+    "accentLight": "#D6D6D6",
+    "warn": "#8A4B00",
+    "warnBg": "#FFF3E0"
+  },
+  "fonts": {
+    "heading": "Inter",
+    "body": "Inter",
+    "slide": "Inter"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 2,
+    "radiusSmall": 2,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "none"
+  },
+  "headings": "plain",
+  "motion": true,
+  "order": 1
+}

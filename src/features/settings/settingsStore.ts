@@ -8,9 +8,11 @@ interface SettingsState {
   status: 'loading' | 'ready' | 'error'
   load: () => Promise<void>
   save: (input: SettingsInput) => Promise<void>
+  /** Changes just some settings, keeping the rest. */
+  update: (changes: Partial<SettingsInput>) => Promise<void>
 }
 
-export const useSettingsStore = create<SettingsState>((set) => ({
+export const useSettingsStore = create<SettingsState>((set, get) => ({
   settings: DEFAULT_SETTINGS,
   status: 'loading',
   async load() {
@@ -22,5 +24,9 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   },
   async save(input) {
     set({ settings: await saveSettings(db, input) })
+  },
+  async update(changes) {
+    const { id: _id, updatedAt: _updatedAt, ...current } = get().settings
+    set({ settings: await saveSettings(db, { ...current, ...changes }) })
   },
 }))

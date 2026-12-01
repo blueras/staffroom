@@ -1,0 +1,41 @@
+{
+  "id": "sunset",
+  "name": "Sunset",
+  "description": "Berry and amber. Warm and lively.",
+  "mode": "light",
+  "colours": {
+    "paper": "#FFF7F2",
+    "surface": "#FFFFFF",
+    "text": "#2A1A22",
+    "muted": "#664F5A",
+    "border": "#F0DCD9",
+    "primary": "#792E5B",
+    "dark": "#4E1A3A",
+    "primaryTint": "#F5DDEA",
+    "accent": "#B95200",
+    "accentLight": "#FFD9A8",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Poppins",
+    "body": "Poppins",
+    "slide": "Poppins"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 18,
+    "radiusSmall": 12,
+    "borderWidth": 1,
+    "shadow": "soft"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 8
+}

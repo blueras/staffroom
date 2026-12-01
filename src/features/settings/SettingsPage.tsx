@@ -27,7 +27,7 @@ function toInput(s: ReturnType<typeof useSettingsStore.getState>['settings']): S
 
 export function SettingsPage() {
   const settings = useSettingsStore((s) => s.settings)
-  const save = useSettingsStore((s) => s.save)
+  const updateSettings = useSettingsStore((s) => s.update)
   const [draft, setDraft] = useState<SettingsInput>(() => toInput(settings))
   const [subjectsText, setSubjectsText] = useState(settings.subjects.join('\n'))
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle')
@@ -50,7 +50,9 @@ export function SettingsPage() {
       .map((s) => s.trim())
       .filter(Boolean)
     try {
-      await save({ ...draft, subjects })
+      // Theme and font choices are managed on the Themes page, so leave them as they are.
+      const { appThemeId: _a, defaultResourceThemeId: _r, extraGoogleFonts: _f, ...fields } = draft
+      await updateSettings({ ...fields, subjects })
       setSaveState('saved')
     } catch {
       setSaveState('error')
@@ -63,7 +65,8 @@ export function SettingsPage() {
         <span id="settings-heading">Settings</span>
       </PageHeading>
       <p className={styles.intro}>
-        Everything here is saved on this device only. You can change it at any time.
+        Everything here is saved on this device only. You can change it at any time. To change how Staffroom
+        looks, go to <a href="#/themes">Themes</a>.
       </p>
 
       <form onSubmit={onSubmit} className={styles.form}>

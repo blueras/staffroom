@@ -1,0 +1,41 @@
+{
+  "id": "bold-playful",
+  "name": "Bold & playful",
+  "description": "Bright blocks and thick borders. Loud but clear.",
+  "mode": "light",
+  "colours": {
+    "paper": "#FFFBEA",
+    "surface": "#FFFFFF",
+    "text": "#111111",
+    "muted": "#4A4A4A",
+    "border": "#111111",
+    "primary": "#1A2FB7",
+    "dark": "#0B1A66",
+    "primaryTint": "#DCE3FF",
+    "accent": "#BA4100",
+    "accentLight": "#FFD84D",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Space Grotesk",
+    "body": "Space Grotesk",
+    "slide": "Space Grotesk"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 12,
+    "radiusSmall": 8,
+    "borderWidth": 3,
+    "shadow": "block"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "dots"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 3
+}

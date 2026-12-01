@@ -1,0 +1,41 @@
+{
+  "id": "classic-academic",
+  "name": "Classic academic",
+  "description": "Navy and cream with a traditional serif.",
+  "mode": "light",
+  "colours": {
+    "paper": "#FBF7EE",
+    "surface": "#FFFDF8",
+    "text": "#1B1B1F",
+    "muted": "#55524A",
+    "border": "#E2DACA",
+    "primary": "#1F2F5C",
+    "dark": "#121C3A",
+    "primaryTint": "#E3E6F0",
+    "accent": "#7A5200",
+    "accentLight": "#E9D7A8",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Source Serif 4",
+    "body": "Source Serif 4",
+    "slide": "Source Serif 4"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 6,
+    "radiusSmall": 4,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "underline",
+  "motion": true,
+  "order": 4
+}
