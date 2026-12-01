@@ -6,6 +6,7 @@ import { requestPersistentStorage, type PersistState } from '../../platform/stor
 import { useSettingsStore } from './settingsStore'
 import styles from './SettingsPage.module.css'
 import { BackupPanel } from '../../sync/BackupPanel'
+import { AiPanel } from '../../ai/AiPanel'
 
 const PHASES: { value: Phase; label: string }[] = [
   { value: 'primary', label: 'Primary' },
@@ -229,6 +230,9 @@ export function SettingsPage() {
 
       <div className={styles.backup}>
         <BackupPanel />
+      </div>
+      <div className={styles.backup}>
+        <AiPanel />
       </div>
 
       <p className={styles.storage}>

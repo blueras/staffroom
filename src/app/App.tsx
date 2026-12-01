@@ -14,6 +14,7 @@ import { PlannerPage } from '../features/planner/PlannerPage'
 import { TimetablePage } from '../features/planner/TimetablePage'
 import { CalendarPage } from '../features/planner/CalendarPage'
 import { usePlannerStore } from '../features/planner/plannerStore'
+import { useAiStore } from '../ai/aiStore'
 import { useBackupStore } from '../sync/backupStore'
 
 const NAV: { route: Route; label: string }[] = [
@@ -41,6 +42,7 @@ export function App() {
       if (!settings.setupComplete && !settings.updatedAt) window.location.hash = '#/setup'
       void loadThemes()
       void loadPlanner()
+      void useAiStore.getState().load()
       void initBackup()
     })
   }, [load, loadThemes, loadPlanner, initBackup])

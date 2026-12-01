@@ -1,0 +1,53 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--colour-paper);
+  border-radius: var(--radius-small);
+}
+
+.rowHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.rowHead strong {
+  flex: 1;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-2);
+}
+
+.add {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.guide {
+  padding: var(--space-2) var(--space-3);
+  background: var(--colour-paper);
+  border-radius: var(--radius-small);
+}
+
+.guide summary {
+  min-height: var(--touch-target);
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--colour-primary);
+  cursor: pointer;
+}
