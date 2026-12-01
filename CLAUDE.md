@@ -280,15 +280,15 @@ on the live site.
 - **M5 Planner + calendar (done 2026-12):** Week A/B timetable, .ics file import, update robot for bank holidays.
   ✅ when holidays and INSET show correctly with no lessons on them.
 - **M6 Today hub (done 2026-12).** ✅ when everything on it comes from real data.
-- **M7 Library + import.** ✅ when importing a folder of 20 files works without freezing.
-- **M8 AI layer:** providers, fallback, sanitiser tests, JSON validation, cache. ✅ when a failing provider
+- **M7 Library + import (done 2026-12).** ✅ when importing a folder of 20 files works without freezing.
+- **M8 AI layer (done 2026-12):** providers, fallback, sanitiser tests, JSON validation, cache. ✅ when a failing provider
   falls back automatically, and an offline device shows the friendly message.
-- **M9 Exports + theme studio.** ✅ when the same content exports in two presets and looks clearly different.
-- **M10 Presenter mode.** ✅ when tested with a second screen (Extend) and in duplicate mode, with nothing
+- **M9 Exports + theme studio (done 2026-12).** ✅ when the same content exports in two presets and looks clearly different.
+- **M10 Presenter mode (done 2026-12).** ✅ when tested with a second screen (Extend) and in duplicate mode, with nothing
   private visible on the pupil view.
-- **M11 Emergency lesson** (offline first). ✅ when it works with wifi off.
-- **M12 Whole-class feedback.**
-- **M13 Morning brief + end-of-day wrap-up.** ✅ when they appear on school days only, at the right times.
+- **M11 Emergency lesson (done 2026-12)** (offline first). ✅ when it works with wifi off.
+- **M12 Whole-class feedback (done 2026-12).**
+- **M13 Morning brief + end-of-day wrap-up (done 2026-12).** ✅ when they appear on school days only, at the right times.
 
 ## 13. UI and design guidelines
 
@@ -372,3 +372,24 @@ on the live site.
 - 2026-12: **M4 setup.** Route `#/setup`; brand-new users (no saved settings) are sent there automatically. Six
   skippable steps reuse the real editors (classes, timetable, calendar import, theme gallery, backup panel).
   Spec list reads `public/data/specs/index.json` (empty until the owner adds official spec files).
+- 2026-12: **M7–M13 delivered together** (version 0.9.0). Order built: M9, M8, M7, M10, M11, M12, M13.
+- 2026-12: **Content model** (`src/data/content.ts`): everything Staffroom makes is `MadeContent` (slides + sheet +
+  the editor's `input`); imports are `ImportedContent` (file id, thumbnail id, text per page, SHA-256 hash). One set of
+  views (`src/ui/ContentViews.tsx`) renders slides/sheets in any theme for previews, the board and printing.
+- 2026-12: **Exports** (`src/export/`): PptxGenJS and docx are lazy-loaded; PDF = print window showing only the sheet
+  (printed from the app page, so self-hosted fonts are already loaded). Office files name the theme font; if it isn't
+  installed, Office substitutes. Slide answers (`reveal`) go on a following slide in .pptx.
+- 2026-12: **AI** (`src/ai/`): `askAi()` → `generate()` always runs `sanitiseForAI()` first (per-task field
+  allow-list; strips the user's class codes, first name, emails, links, phone numbers). Whole-class feedback sends the
+  mistake/strength bullet points as subject text (they describe misconceptions, never pupils), with a "never type
+  names" warning. **Owner to confirm this is OK under rule 2.** Providers + keys live in the device-only `aiProviders`
+  table (not in settings, which is backed up). Preset model names are editable defaults; CORS for each preset is
+  untested from the build environment, so Settings has a Test button.
+- 2026-12: **Library**: imports run one file at a time with a yield between files (no freezing); duplicates skipped
+  by hash; re-importing a changed file with the same name and folder makes a new version (old one restorable); folder
+  names become tags; PDFs read with pdf.js (worker bundled); first 60 PDF pages indexed.
+- 2026-12: **Presenter**: the pupil view (`#/board`) renders only `BoardState`, built by `boardState()`, which strips
+  notes and only includes an answer once revealed. Sync via BroadcastChannel. Window Management API places the pupil
+  window on the second screen when permitted.
+- 2026-12: **Brief/wrap-up**: cards and notifications on school days only; notifications fire within 30 minutes after
+  the set time, once a day, only while the app is open. Dismissed/notified dates live in `meta`.
