@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { BackupPanel } from '../../sync/BackupPanel'
+import { AiPanel } from '../../ai/AiPanel'
 import { PageHeading } from '../../ui/Heading'
 import ui from '../../ui/controls.module.css'
 import { CalendarImport } from '../planner/CalendarImport'
@@ -290,12 +291,7 @@ function Connect() {
         </div>
       </fieldset>
       <BackupPanel showRestore={false} />
-      <div className={ui.card}>
-        <h3 className={ui.subheading}>AI helpers</h3>
-        <p className={ui.muted}>
-          Coming soon: you’ll be able to add a free AI key here to help draft resources. Everything else works without it.
-        </p>
-      </div>
+      <AiPanel />
     </div>
   )
 }

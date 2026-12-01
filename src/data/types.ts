@@ -116,6 +116,29 @@ export interface Resource {
   updatedAt: string
   aiDraft: boolean
   imageCredits: ImageCredit[]
+  favourite?: boolean
+}
+
+/** An earlier version of a resource, kept when it is changed or re-imported. */
+export interface ResourceVersion {
+  id: string
+  resourceId: string
+  version: number
+  savedAt: string
+  title: string
+  content: unknown
+}
+
+/** An AI service the user has added. Stored on this device only: never synced or backed up. */
+export interface AiProvider {
+  id: string
+  name: string
+  baseUrl: string
+  apiKey: string
+  model: string
+  enabled: boolean
+  priority: number
+  preset?: string
 }
 
 /** Large binaries (images, original files) live here, not inside resources. */

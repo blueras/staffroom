@@ -75,3 +75,32 @@ html[data-motion='off'] *::after {
     transition: none !important;
   }
 }
+
+/* Printing a sheet (PDF export): show only the sheet */
+#print-root {
+  display: none;
+}
+
+@media print {
+  body.printing > *:not(#print-root) {
+    display: none !important;
+  }
+
+  body.printing #print-root {
+    display: block;
+  }
+
+  body.printing #print-root article {
+    max-width: none;
+    padding: 0;
+    border: none;
+  }
+
+  body.printing {
+    background: none;
+  }
+
+  @page {
+    margin: 16mm;
+  }
+}

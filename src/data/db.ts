@@ -9,6 +9,8 @@ import type {
   Task,
   TimetableSlot,
   UploadedFont,
+  ResourceVersion,
+  AiProvider,
 } from './types'
 import type { Theme } from '../features/themes/types'
 
@@ -30,6 +32,11 @@ export class StaffroomDB extends Dexie {
   fonts!: Table<UploadedFont, string>
   /** Device-only values (backup folder, last backup time). Never backed up. */
   meta!: Table<{ key: string; value: unknown }, string>
+  resourceVersions!: Table<ResourceVersion, string>
+  /** Device-only: AI services and their keys. Never backed up. */
+  aiProviders!: Table<AiProvider, string>
+  /** Device-only: cached AI answers by task + input hash. */
+  aiCache!: Table<{ key: string; value: unknown; createdAt: string }, string>
 
   constructor(name = 'staffroom') {
     super(name)
@@ -51,6 +58,12 @@ export class StaffroomDB extends Dexie {
     // v3 (M3): device-only values such as the backup folder handle.
     this.version(3).stores({
       meta: 'key',
+    })
+    // v4 (M7–M8): resource history, AI services (device-only) and the AI answer cache.
+    this.version(4).stores({
+      resourceVersions: 'id, resourceId',
+      aiProviders: 'id, priority',
+      aiCache: 'key',
     })
   }
 }

@@ -142,3 +142,9 @@ export function useActiveTheme(): Theme {
   const appThemeId = useSettingsStore((s) => s.settings.appThemeId)
   return preview ?? findTheme(appThemeId, customThemes)
 }
+
+/** The theme for a resource: its own, else its class's, else the default resource theme. */
+export function resourceTheme(themeId: string | undefined, classThemeId: string | undefined, defaultId: string, customThemes: Theme[]): Theme {
+  const all = allThemes(customThemes)
+  return all.find((t) => t.id === themeId) ?? all.find((t) => t.id === classThemeId) ?? findTheme(defaultId, customThemes)
+}
