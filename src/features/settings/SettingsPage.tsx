@@ -7,6 +7,7 @@ import { useSettingsStore } from './settingsStore'
 import styles from './SettingsPage.module.css'
 import { BackupPanel } from '../../sync/BackupPanel'
 import { AiPanel } from '../../ai/AiPanel'
+import { NotificationsPanel } from '../brief/NotificationsPanel'
 
 const PHASES: { value: Phase; label: string }[] = [
   { value: 'primary', label: 'Primary' },
@@ -228,6 +229,9 @@ export function SettingsPage() {
         </div>
       </form>
 
+      <div className={styles.backup}>
+        <NotificationsPanel />
+      </div>
       <div className={styles.backup}>
         <BackupPanel />
       </div>

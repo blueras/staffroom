@@ -27,6 +27,11 @@ export function LessonDialog({ date, item, onClose }: Props) {
   const resources = useLibraryStore((s) => s.resources)
   const linked = resourceIds.map((id) => resources.find((r) => r.id === id)).filter((r) => r !== undefined)
   const classId = item.schoolClass?.id
+  const lastNote = usePlannerStore((s) =>
+    s.lessons
+      .filter((l) => l.classId === classId && l.date < date && l.nextTimeNote)
+      .sort((a, b) => b.date.localeCompare(a.date))[0],
+  )
   const suggestions = searchResources(
     resources.filter((r) => !resourceIds.includes(r.id)),
     { query: find },
@@ -54,6 +59,11 @@ export function LessonDialog({ date, item, onClose }: Props) {
   return (
     <Dialog title={heading} open onClose={onClose}>
       <form onSubmit={onSubmit} className={ui.form}>
+        {lastNote && (
+          <p className={ui.issue}>
+            Last time ({lastNote.date.split('-').reverse().join('/')}): {lastNote.nextTimeNote}
+          </p>
+        )}
         <label className={ui.field}>
           <span>What’s the lesson?</span>
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="For example: Binary addition" autoFocus />

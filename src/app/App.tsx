@@ -21,6 +21,7 @@ import { BoardPage } from '../features/present/BoardPage'
 import { PresenterPage } from '../features/present/PresenterPage'
 import { EmergencyPage } from '../features/emergency/EmergencyPage'
 import { FeedbackPage } from '../features/feedback/FeedbackPage'
+import { useBriefNotifications } from '../features/brief/useBriefNotifications'
 import { useBackupStore } from '../sync/backupStore'
 
 const NAV: { route: Route; label: string }[] = [
@@ -42,6 +43,7 @@ export function App() {
   const loadThemes = useThemeStore((s) => s.load)
   const initBackup = useBackupStore((s) => s.init)
   const loadPlanner = usePlannerStore((s) => s.load)
+  useBriefNotifications(status === 'ready' && route !== 'board')
 
   useEffect(() => {
     // The pupil view needs nothing from storage: everything it shows comes from the presenter.

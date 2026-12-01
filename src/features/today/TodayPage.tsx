@@ -11,6 +11,7 @@ import { usePlannerStore } from '../planner/plannerStore'
 import { daySchedule, readiness, READINESS_LABEL, type ScheduleItem } from '../planner/schedule'
 import { useSettingsStore } from '../settings/settingsStore'
 import { useNow } from './useNow'
+import { BriefCards } from '../brief/BriefCards'
 import { greeting, moveWidget, widgetLayout, WIDGETS, type WidgetId } from './widgets'
 import styles from './Today.module.css'
 
@@ -79,6 +80,12 @@ export function TodayPage() {
                         <strong>{item.schoolClass?.code ?? 'Class'}</strong>
                         <span>{item.lesson?.title ?? 'Not planned yet'}</span>
                         {item.slot.room && <span className={ui.hint}>Room {item.slot.room}</span>}
+                        {(() => {
+                          const last = planner.lessons
+                            .filter((l) => l.classId === item.schoolClass?.id && l.date < date && l.nextTimeNote)
+                            .sort((a, b) => b.date.localeCompare(a.date))[0]
+                          return last ? <span className={ui.hint}>Last time: {last.nextTimeNote}</span> : null
+                        })()}
                       </span>
                       <span className={styles[`status_${r}`]}>{READINESS_LABEL[r]}</span>
                     </button>
@@ -212,6 +219,8 @@ export function TodayPage() {
           </button>
         </div>
       </div>
+
+      <BriefCards now={now} />
 
       {!settings.setupComplete && (
         <div className={styles.setupCard}>
