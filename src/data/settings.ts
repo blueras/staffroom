@@ -16,6 +16,7 @@ export const DEFAULT_SETTINGS: Settings = {
   defaultResourceThemeId: 'plum-olive',
   timetableMode: 'weekly',
   bankHolidayRegion: 'england-and-wales',
+  extraGoogleFonts: [],
   updatedAt: '',
 }
 

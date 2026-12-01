@@ -1,0 +1,41 @@
+{
+  "id": "slate",
+  "name": "Slate",
+  "description": "Cool grey and teal. Calm and professional.",
+  "mode": "light",
+  "colours": {
+    "paper": "#F4F6F8",
+    "surface": "#FFFFFF",
+    "text": "#1A2230",
+    "muted": "#525D6E",
+    "border": "#DCE1E8",
+    "primary": "#334155",
+    "dark": "#1E293B",
+    "primaryTint": "#E2E8F0",
+    "accent": "#0F766E",
+    "accentLight": "#B5E3DD",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Roboto",
+    "body": "Roboto",
+    "slide": "Roboto"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 10,
+    "radiusSmall": 6,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 13
+}

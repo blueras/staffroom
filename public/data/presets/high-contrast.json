@@ -1,0 +1,41 @@
+{
+  "id": "high-contrast",
+  "name": "High contrast",
+  "description": "Maximum contrast for low vision and bright rooms.",
+  "mode": "light",
+  "colours": {
+    "paper": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "text": "#000000",
+    "muted": "#262626",
+    "border": "#000000",
+    "primary": "#000000",
+    "dark": "#000000",
+    "primaryTint": "#FFE45C",
+    "accent": "#0040A8",
+    "accentLight": "#C7DBFF",
+    "warn": "#5C3700",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Atkinson Hyperlegible",
+    "body": "Atkinson Hyperlegible",
+    "slide": "Atkinson Hyperlegible"
+  },
+  "textSize": 18,
+  "shape": {
+    "radius": 8,
+    "radiusSmall": 6,
+    "borderWidth": 2,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "none"
+  },
+  "headings": "underline",
+  "motion": true,
+  "order": 9
+}

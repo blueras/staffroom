@@ -1,0 +1,41 @@
+{
+  "id": "playful-pop",
+  "name": "Playful pop",
+  "description": "Purple and orange with bouncy rounded type.",
+  "mode": "light",
+  "colours": {
+    "paper": "#FBF8FF",
+    "surface": "#FFFFFF",
+    "text": "#1F1630",
+    "muted": "#5A4F6B",
+    "border": "#E7DEF5",
+    "primary": "#5B21B6",
+    "dark": "#3B1580",
+    "primaryTint": "#EDE4FF",
+    "accent": "#B45309",
+    "accentLight": "#FFD8A8",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Fredoka",
+    "body": "Nunito",
+    "slide": "Fredoka"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 22,
+    "radiusSmall": 14,
+    "borderWidth": 2,
+    "shadow": "soft"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "dots"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 15
+}

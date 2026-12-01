@@ -1,0 +1,41 @@
+{
+  "id": "forest",
+  "name": "Forest",
+  "description": "Deep greens and warm wood.",
+  "mode": "light",
+  "colours": {
+    "paper": "#F5F7F2",
+    "surface": "#FFFFFF",
+    "text": "#1C241E",
+    "muted": "#56615A",
+    "border": "#DCE3DA",
+    "primary": "#1D532F",
+    "dark": "#123820",
+    "primaryTint": "#DCEBDF",
+    "accent": "#B25515",
+    "accentLight": "#F3CFA8",
+    "warn": "#7A4A00",
+    "warnBg": "#FFF1DB"
+  },
+  "fonts": {
+    "heading": "Outfit",
+    "body": "Outfit",
+    "slide": "Outfit"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 14,
+    "radiusSmall": 8,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 6
+}

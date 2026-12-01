@@ -1,0 +1,41 @@
+{
+  "id": "midnight",
+  "name": "Midnight",
+  "description": "Deep navy dark mode with a warm glow.",
+  "mode": "dark",
+  "colours": {
+    "paper": "#0E1726",
+    "surface": "#16213A",
+    "text": "#E8EEF9",
+    "muted": "#A7B3C9",
+    "border": "#26324D",
+    "primary": "#8DB8FF",
+    "dark": "#E3EDFF",
+    "primaryTint": "#22345A",
+    "accent": "#FADFBF",
+    "accentLight": "#5A3F1C",
+    "warn": "#FFC46B",
+    "warnBg": "#3A2A0F"
+  },
+  "fonts": {
+    "heading": "Inter",
+    "body": "Inter",
+    "slide": "Inter"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 12,
+    "radiusSmall": 8,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "rings"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 12
+}

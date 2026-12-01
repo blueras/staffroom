@@ -273,7 +273,7 @@ on the live site.
 - **M0 Scaffold + deploy (done 2026-12):** Vite + React + TS app, PWA manifest, CI and Pages deploy workflows. ✅ when the
   live Pages URL shows a "Hello, Staffroom" page that installs as an app.
 - **M1 Data + settings (done 2026-12):** Dexie schema and repositories, settings screen. ✅ when data survives closing the app.
-- **M2 Theme engine:** tokens as CSS variables, six presets with self-hosted fonts, live switching, contrast
+- **M2 Theme engine (done 2026-12):** tokens as CSS variables, six presets with self-hosted fonts, live switching, contrast
   checker. ✅ when switching presets restyles everything and a grep finds no hard-coded colours in components.
 - **M3 Backup + restore** to a chosen folder. ✅ when clearing site data then restoring brings everything back.
 - **M4 Setup wizard.** ✅ when a brand-new user reaches a populated Today screen.
@@ -338,3 +338,15 @@ on the live site.
   Added `lessonLengthMinutes` (default 60) to settings. Zustand holds settings in memory.
   Navigation uses a tiny hash router (`#/settings`) so it works on GitHub Pages and offline with no extra dependency.
   A schema test fails if a table or index ever mentions pupils/students, as a guard for rule 1.
+- 2026-12: **M2 theme engine (expanded at the owner's request).** 18 presets (the six from §7 plus Forest, Ocean,
+  Sunset, High contrast, Easy reading, Soft pastel, Midnight, Slate, Chalkboard, Playful pop, Code club, Editorial),
+  each tested to pass WCAG AA text contrast and a primary/accent lightness gap of 15+ L* (colour-blind safety).
+  Preset JSON lives in `public/data/presets/` and is bundled at build time (`import.meta.glob`) so there is no
+  loading flash and it works offline. 26 OFL fonts self-hosted via Fontsource (variable versions where available);
+  only Latin font files are precached, other alphabets cached on first use. Users can also add any Google Font by name
+  (fetched once, then runtime-cached by the service worker) or upload font files (stored in IndexedDB).
+  "Make it yours" editor (live preview, save as own theme, export/import `.staffroom-theme`) covers every app token;
+  the fuller theme studio with slide/worksheet previews is still M9. Theme schema gained `textSize`, shadow styles
+  (none/soft/strong/block), heading styles (numbered-dot/underline/plain) and background decoration (rings/dots/none).
+  Dexie v2 adds `themes` and `fonts` tables; settings gained `extraGoogleFonts`. The applied theme's CSS variables are
+  cached in localStorage so the app starts in the right look.

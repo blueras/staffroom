@@ -1,0 +1,41 @@
+{
+  "id": "chalkboard",
+  "name": "Chalkboard",
+  "description": "Classroom green board with chalky colours.",
+  "mode": "dark",
+  "colours": {
+    "paper": "#1F3A2E",
+    "surface": "#264536",
+    "text": "#F3F1E7",
+    "muted": "#C9CFC2",
+    "border": "#3A5B4A",
+    "primary": "#F6E7A8",
+    "dark": "#FFF8D6",
+    "primaryTint": "#3D5E4C",
+    "accent": "#6FB8E0",
+    "accentLight": "#2D4F5E",
+    "warn": "#FFD58A",
+    "warnBg": "#4A3A16"
+  },
+  "fonts": {
+    "heading": "Andika",
+    "body": "Andika",
+    "slide": "Andika"
+  },
+  "textSize": 16,
+  "shape": {
+    "radius": 10,
+    "radiusSmall": 6,
+    "borderWidth": 1,
+    "shadow": "none"
+  },
+  "density": "comfortable",
+  "graphics": {
+    "iconSet": "line",
+    "illustrations": "none",
+    "decoration": "none"
+  },
+  "headings": "numbered-dot",
+  "motion": true,
+  "order": 14
+}
