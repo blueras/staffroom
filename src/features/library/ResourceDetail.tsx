@@ -110,6 +110,11 @@ export function ResourceDetail({ resource: r, onClose }: { resource: Resource; o
             <ExportButtons title={r.title} theme={theme} slides={r.content.slides} sheet={r.content.sheet} />
             {r.content.slides && r.content.slides.length > 0 && (
               <div className={ui.row}>
+                {r.type === 'feedback' && (
+                  <button type="button" className={ui.secondary} onClick={() => go('feedback', { id: r.id })}>
+                    Edit feedback
+                  </button>
+                )}
                 <button type="button" className={ui.primary} onClick={() => go('present', { id: r.id })}>
                   Present on the board
                 </button>
