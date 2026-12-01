@@ -2,7 +2,7 @@ import type { StaffroomDB } from '../data/db'
 
 /**
  * What goes into a backup. This is an allow-list on purpose: anything not named here
- * (device-only `meta`, and AI keys when they arrive in M8) is never backed up.
+ * (device-only `meta`, `aiProviders` with their keys, and `aiCache`) is never backed up.
  */
 export const BACKUP_TABLES = [
   'settings',
@@ -13,6 +13,7 @@ export const BACKUP_TABLES = [
   'resources',
   'tasks',
   'themes',
+  'resourceVersions',
 ] as const
 
 /** Tables whose records carry a `blob`. Blobs are saved as separate files next to the backup. */

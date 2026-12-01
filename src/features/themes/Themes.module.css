@@ -423,3 +423,24 @@
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.previewArea {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-3);
+  background: var(--colour-paper);
+  border-radius: var(--radius-small);
+}
+
+.previewSheet {
+  max-height: 420px;
+  overflow: auto;
+  font-size: 0.8rem;
+}

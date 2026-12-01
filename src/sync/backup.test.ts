@@ -107,3 +107,24 @@ describe('backup and restore', () => {
     expect(backupFileName(new Date(2026, 0, 5))).toBe('staffroom-backup-2026-01-05.json')
   })
 })
+
+describe('backup privacy', () => {
+  it('never includes AI keys or the AI cache', async () => {
+    const database = new StaffroomDB(`ai-${crypto.randomUUID()}`)
+    await database.aiProviders.put({
+      id: 'p1',
+      name: 'Groq',
+      baseUrl: 'https://api.groq.com/openai/v1',
+      apiKey: 'sk-secret-key',
+      model: 'm',
+      enabled: true,
+      priority: 1,
+    })
+    await database.aiCache.put({ key: 'k', value: 'cached', createdAt: 'x' })
+    const { data } = await createBackup(database, '1.0.0')
+    expect(JSON.stringify(data)).not.toContain('sk-secret-key')
+    expect(Object.keys(data.tables)).not.toContain('aiProviders')
+    expect(Object.keys(data.tables)).not.toContain('aiCache')
+    await database.delete()
+  })
+})

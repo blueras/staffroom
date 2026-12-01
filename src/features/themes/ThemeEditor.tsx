@@ -6,6 +6,9 @@ import type { FontInfo } from './fonts'
 import { FontSelect } from './FontSelect'
 import { serialiseTheme, themeFileName } from './themeFile'
 import { useThemeStore } from './themeStore'
+import { SheetView, SlideView, Themed } from '../../ui/ContentViews'
+import { ExportButtons } from '../../export/ExportButtons'
+import { SAMPLE_SHEET, SAMPLE_SLIDE } from './samples'
 import { COLOUR_KEYS, COLOUR_LABELS, type ColourKey, type Theme } from './types'
 import styles from './Themes.module.css'
 
@@ -195,6 +198,19 @@ export function ThemeEditor({ base, extraFonts, message, onMessage: setMessage }
             ))}
           </div>
         </fieldset>
+      </div>
+
+      <div className={styles.previewArea}>
+        <h3 className={styles.subheading}>Preview: slides and worksheets</h3>
+        <Themed theme={draft} extraFonts={extraFonts} className={styles.previews}>
+          <div className={styles.previewSlide}>
+            <SlideView slide={SAMPLE_SLIDE} number={1} revealed />
+          </div>
+          <div className={styles.previewSheet}>
+            <SheetView sheet={SAMPLE_SHEET} />
+          </div>
+        </Themed>
+        <ExportButtons title={`${draft.name} sample`} theme={draft} slides={[SAMPLE_SLIDE]} sheet={SAMPLE_SHEET} />
       </div>
 
       <div className={styles.checks} aria-live="polite">

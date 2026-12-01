@@ -3,6 +3,7 @@ import ui from '../../ui/controls.module.css'
 import { useSettingsStore } from '../settings/settingsStore'
 import { CLASS_COLOURS, classColourHex } from './classColours'
 import { usePlannerStore } from './plannerStore'
+import { allThemes, useThemeStore } from '../themes/themeStore'
 import styles from './Timetable.module.css'
 
 /** Add, edit and remove classes. Classes are codes only: never pupil names. */
@@ -11,6 +12,7 @@ export function ClassesEditor() {
   const saveClass = usePlannerStore((s) => s.saveClass)
   const deleteClass = usePlannerStore((s) => s.deleteClass)
   const subjects = useSettingsStore((s) => s.settings.subjects)
+  const customThemes = useThemeStore((s) => s.customThemes)
   const [code, setCode] = useState('')
   const [yearGroup, setYearGroup] = useState('')
   const [subject, setSubject] = useState(subjects[0] ?? '')
@@ -52,6 +54,20 @@ export function ClassesEditor() {
                   {CLASS_COLOURS.map((col) => (
                     <option key={col.id} value={col.id}>
                       {col.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className={styles.inlineSelect}>
+                <span className={ui.visuallyHidden}>Theme for {c.code}’s resources</span>
+                <select
+                  value={c.resourceThemeId ?? ''}
+                  onChange={(e) => void saveClass({ ...c, resourceThemeId: e.target.value || undefined })}
+                >
+                  <option value="">Default resource theme</option>
+                  {allThemes(customThemes).map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
                     </option>
                   ))}
                 </select>
