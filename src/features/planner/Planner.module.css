@@ -1,0 +1,173 @@
+.page {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.weekLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 700;
+}
+
+.weekBadge {
+  padding: 2px var(--space-2);
+  color: var(--colour-dark);
+  background: var(--colour-primary-tint);
+  border-radius: var(--radius-small);
+}
+
+.weekScroll {
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+}
+
+.week {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(170px, 1fr));
+  gap: var(--space-2);
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--colour-surface);
+  border: var(--border-width) solid var(--colour-border);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow);
+}
+
+.day[aria-current='date'] {
+  border-color: var(--colour-primary);
+  box-shadow: 0 0 0 2px var(--colour-primary);
+}
+
+.dayHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+}
+
+.dayName {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--colour-primary);
+}
+
+.todayTag {
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  color: var(--colour-accent);
+}
+
+.slots,
+.extras {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.lesson,
+.other {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  padding: var(--space-2);
+  text-align: left;
+  font: inherit;
+  color: var(--colour-text);
+  background: var(--colour-paper);
+  border: var(--border-width) solid var(--colour-border);
+  border-left: 6px solid var(--colour-muted);
+  border-radius: var(--radius-small);
+}
+
+.lesson {
+  min-height: var(--touch-target);
+  cursor: pointer;
+}
+
+.lesson:hover {
+  border-color: var(--colour-muted);
+}
+
+.slotTop {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--font-size-caption);
+}
+
+.slotTop strong {
+  font-size: var(--font-size-body);
+}
+
+.lessonTitle {
+  font-weight: 600;
+}
+
+.status_ready,
+.status_taught,
+.status_planned,
+.status_unplanned {
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+}
+
+.status_ready,
+.status_taught {
+  color: var(--colour-accent);
+}
+
+.status_planned {
+  color: var(--colour-muted);
+}
+
+.status_unplanned {
+  color: var(--colour-warn);
+}
+
+.closed {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: var(--space-3) var(--space-2);
+  text-align: center;
+  color: var(--colour-muted);
+  background: var(--colour-paper);
+  border-radius: var(--radius-small);
+}
+
+.closedNote {
+  font-size: var(--font-size-caption);
+}
+
+.empty {
+  font-size: var(--font-size-caption);
+  color: var(--colour-muted);
+}
+
+.extras li {
+  font-size: var(--font-size-caption);
+}
+
+.kind {
+  font-weight: 700;
+  color: var(--colour-primary);
+}

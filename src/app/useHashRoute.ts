@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 
-export type Route = 'home' | 'themes' | 'settings'
-const ROUTES: Route[] = ['home', 'themes', 'settings']
+export type Route = 'home' | 'planner' | 'timetable' | 'calendar' | 'themes' | 'settings'
+const ROUTES: Route[] = ['home', 'planner', 'timetable', 'calendar', 'themes', 'settings']
 
 function read(): Route {
   const name = window.location.hash.replace(/^#\/?/, '')

@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import styles from './App.module.css'
 import { UpdatePrompt } from './UpdatePrompt'
 import { useHashRoute, type Route } from './useHashRoute'
@@ -9,10 +9,17 @@ import { ThemesPage } from '../features/themes/ThemesPage'
 import { ThemeApplier } from '../features/themes/ThemeApplier'
 import { useThemeStore } from '../features/themes/themeStore'
 import { BackupBanner } from '../sync/BackupBanner'
+import { PlannerPage } from '../features/planner/PlannerPage'
+import { TimetablePage } from '../features/planner/TimetablePage'
+import { CalendarPage } from '../features/planner/CalendarPage'
+import { usePlannerStore } from '../features/planner/plannerStore'
 import { useBackupStore } from '../sync/backupStore'
 
 const NAV: { route: Route; label: string }[] = [
   { route: 'home', label: 'Home' },
+  { route: 'planner', label: 'Planner' },
+  { route: 'timetable', label: 'Timetable' },
+  { route: 'calendar', label: 'School calendar' },
   { route: 'themes', label: 'Themes' },
   { route: 'settings', label: 'Settings' },
 ]
@@ -23,16 +30,26 @@ export function App() {
   const load = useSettingsStore((s) => s.load)
   const loadThemes = useThemeStore((s) => s.load)
   const initBackup = useBackupStore((s) => s.init)
+  const loadPlanner = usePlannerStore((s) => s.load)
 
   useEffect(() => {
     void load().then(() => {
       if (useSettingsStore.getState().status !== 'ready') return
       void loadThemes()
+      void loadPlanner()
       void initBackup()
     })
-  }, [load, loadThemes, initBackup])
+  }, [load, loadThemes, loadPlanner, initBackup])
 
-  const page = route === 'settings' ? <SettingsPage /> : route === 'themes' ? <ThemesPage /> : <HomePage />
+  const pages: Record<Route, () => ReactNode> = {
+    home: () => <HomePage />,
+    planner: () => <PlannerPage />,
+    timetable: () => <TimetablePage />,
+    calendar: () => <CalendarPage />,
+    themes: () => <ThemesPage />,
+    settings: () => <SettingsPage />,
+  }
+  const page = pages[route]()
 
   return (
     <div className={styles.shell}>

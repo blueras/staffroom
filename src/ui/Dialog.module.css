@@ -1,0 +1,26 @@
+.dialog {
+  width: min(560px, calc(100vw - 32px));
+  padding: 0;
+  color: var(--colour-text);
+  background: var(--colour-surface);
+  border: var(--border-width) solid var(--colour-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--colour-dark) 45%, transparent);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}

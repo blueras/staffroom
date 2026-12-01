@@ -1,0 +1,52 @@
+name: Update live data
+
+# The "update robot" (CLAUDE.md §10): refreshes bank holidays from GOV.UK every week,
+# commits them, then redeploys the site. Its weekly commit also keeps scheduled
+# workflows switched on (GitHub pauses them after 60 days without activity).
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Download bank holidays from GOV.UK
+        run: |
+          curl -fsSL --retry 3 https://www.gov.uk/bank-holidays.json -o /tmp/bank-holidays.json
+          # Only accept a file that looks right.
+          jq -e '."england-and-wales".events | length > 0' /tmp/bank-holidays.json > /dev/null
+          jq . /tmp/bank-holidays.json > public/data/bank-holidays.json
+          jq -n --arg d "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{bankHolidaysCheckedAt: $d}' > public/data/data-updated.json
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/bank-holidays.json public/data/data-updated.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Update live data (bank holidays)"
+            git push
+          fi
+
+  deploy:
+    needs: update
+    uses: ./.github/workflows/deploy.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

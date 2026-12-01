@@ -15,6 +15,7 @@ export const DEFAULT_SETTINGS: Settings = {
   appThemeId: 'plum-olive',
   defaultResourceThemeId: 'plum-olive',
   timetableMode: 'weekly',
+  weekABSkipsHolidays: false,
   bankHolidayRegion: 'england-and-wales',
   extraGoogleFonts: [],
   periods: [
