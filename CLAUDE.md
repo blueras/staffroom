@@ -270,7 +270,7 @@ One milestone per session or pull request. At the end of each: run tests, make s
 summarise what changed in plain English, list assumptions, and tell the owner exactly what to click to check it
 on the live site.
 
-- **M0 Scaffold + deploy:** Vite + React + TS app, PWA manifest, CI and Pages deploy workflows. ✅ when the
+- **M0 Scaffold + deploy (done 2026-12):** Vite + React + TS app, PWA manifest, CI and Pages deploy workflows. ✅ when the
   live Pages URL shows a "Hello, Staffroom" page that installs as an app.
 - **M1 Data + settings:** Dexie schema and repositories, settings screen. ✅ when data survives closing the app.
 - **M2 Theme engine:** tokens as CSS variables, six presets with self-hosted fonts, live switching, contrast
@@ -326,3 +326,9 @@ on the live site.
   built in GitHub Actions.
 - 2026-11: AI via user-supplied free keys (Gemini, Groq, OpenRouter) with fallback; freellmapi as an optional
   custom provider on the owner's own laptop.
+- 2026-12: **M0 scaffold.** Vite 8 + React 19 + TypeScript 6.0 (pinned below 6.1 because typescript-eslint
+  doesn't support TS 7 yet), Vitest, ESLint, vite-plugin-pwa. The web app manifest is generated at build time
+  from `vite.config.ts` (so it gets the right base path) instead of a hand-written `public/manifest.webmanifest`.
+  The PWA uses "prompt" mode: a "New version ready, reload" toast instead of silent updates.
+  `BASE_PATH` env var sets the site path (`/staffroom/` on Pages, `/` locally and for Tauri later).
+  Design tokens already live as CSS variables in `src/ui/tokens.css` (Calm preset values); M2 makes them themeable.

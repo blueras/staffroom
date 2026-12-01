@@ -1,0 +1,36 @@
+.toast {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--colour-surface);
+  color: var(--colour-text);
+  border: var(--border-width) solid var(--colour-border);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow);
+}
+
+.primary,
+.secondary {
+  min-height: var(--touch-target);
+  min-width: var(--touch-target);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-small);
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--colour-primary);
+  color: var(--colour-surface);
+  border: var(--border-width) solid var(--colour-primary);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--colour-primary);
+  border: var(--border-width) solid var(--colour-border);
+}
