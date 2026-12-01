@@ -7,10 +7,12 @@ interface Props {
   open: boolean
   onClose: () => void
   children: ReactNode
+  /** Wider, for previews. */
+  wide?: boolean
 }
 
 /** A pop-up using the browser's own <dialog>, so focus and the Esc key behave properly. */
-export function Dialog({ title, open, onClose, children }: Props) {
+export function Dialog({ title, open, onClose, children, wide = false }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
     const d = ref.current
@@ -27,7 +29,7 @@ export function Dialog({ title, open, onClose, children }: Props) {
   return (
     <dialog
       ref={ref}
-      className={styles.dialog}
+      className={`${styles.dialog} ${wide ? styles.wide : ''}`}
       aria-labelledby="dialog-title"
       onCancel={(e) => {
         e.preventDefault()

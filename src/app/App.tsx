@@ -15,6 +15,8 @@ import { TimetablePage } from '../features/planner/TimetablePage'
 import { CalendarPage } from '../features/planner/CalendarPage'
 import { usePlannerStore } from '../features/planner/plannerStore'
 import { useAiStore } from '../ai/aiStore'
+import { LibraryPage } from '../features/library/LibraryPage'
+import { useLibraryStore } from '../features/library/libraryStore'
 import { useBackupStore } from '../sync/backupStore'
 
 const NAV: { route: Route; label: string }[] = [
@@ -22,6 +24,7 @@ const NAV: { route: Route; label: string }[] = [
   { route: 'planner', label: 'Planner' },
   { route: 'timetable', label: 'Timetable' },
   { route: 'calendar', label: 'School calendar' },
+  { route: 'library', label: 'Library' },
   { route: 'themes', label: 'Themes' },
   { route: 'settings', label: 'Settings' },
 ]
@@ -43,6 +46,7 @@ export function App() {
       void loadThemes()
       void loadPlanner()
       void useAiStore.getState().load()
+      void useLibraryStore.getState().load()
       void initBackup()
     })
   }, [load, loadThemes, loadPlanner, initBackup])
@@ -53,6 +57,11 @@ export function App() {
     planner: () => <PlannerPage />,
     timetable: () => <TimetablePage />,
     calendar: () => <CalendarPage />,
+    library: () => <LibraryPage />,
+    emergency: () => <TodayPage />,
+    feedback: () => <TodayPage />,
+    present: () => <TodayPage />,
+    board: () => <TodayPage />,
     themes: () => <ThemesPage />,
     settings: () => <SettingsPage />,
   }
