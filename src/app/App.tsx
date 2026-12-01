@@ -19,6 +19,7 @@ import { LibraryPage } from '../features/library/LibraryPage'
 import { useLibraryStore } from '../features/library/libraryStore'
 import { BoardPage } from '../features/present/BoardPage'
 import { PresenterPage } from '../features/present/PresenterPage'
+import { EmergencyPage } from '../features/emergency/EmergencyPage'
 import { useBackupStore } from '../sync/backupStore'
 
 const NAV: { route: Route; label: string }[] = [
@@ -27,6 +28,7 @@ const NAV: { route: Route; label: string }[] = [
   { route: 'timetable', label: 'Timetable' },
   { route: 'calendar', label: 'School calendar' },
   { route: 'library', label: 'Library' },
+  { route: 'emergency', label: 'Emergency lesson' },
   { route: 'themes', label: 'Themes' },
   { route: 'settings', label: 'Settings' },
 ]
@@ -62,7 +64,7 @@ export function App() {
     timetable: () => <TimetablePage />,
     calendar: () => <CalendarPage />,
     library: () => <LibraryPage />,
-    emergency: () => <TodayPage />,
+    emergency: () => <EmergencyPage />,
     feedback: () => <TodayPage />,
     present: () => <PresenterPage />,
     board: () => <BoardPage />,

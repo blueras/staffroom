@@ -204,6 +204,9 @@ export function TodayPage() {
               {stopMins > 0 && stopMins <= 120 && <span> · {formatLeft(stopMins)} left</span>}
             </p>
           )}
+          <a className={ui.primary} href="#/emergency">
+            Emergency lesson
+          </a>
           <button type="button" className={ui.secondary} aria-pressed={customising} onClick={() => setCustomising(!customising)}>
             {customising ? 'Done' : 'Customise'}
           </button>
