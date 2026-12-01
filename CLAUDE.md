@@ -272,7 +272,7 @@ on the live site.
 
 - **M0 Scaffold + deploy (done 2026-12):** Vite + React + TS app, PWA manifest, CI and Pages deploy workflows. ✅ when the
   live Pages URL shows a "Hello, Staffroom" page that installs as an app.
-- **M1 Data + settings:** Dexie schema and repositories, settings screen. ✅ when data survives closing the app.
+- **M1 Data + settings (done 2026-12):** Dexie schema and repositories, settings screen. ✅ when data survives closing the app.
 - **M2 Theme engine:** tokens as CSS variables, six presets with self-hosted fonts, live switching, contrast
   checker. ✅ when switching presets restyles everything and a grep finds no hard-coded colours in components.
 - **M3 Backup + restore** to a chosen folder. ✅ when clearing site data then restoring brings everything back.
@@ -332,3 +332,9 @@ on the live site.
   The PWA uses "prompt" mode: a "New version ready, reload" toast instead of silent updates.
   `BASE_PATH` env var sets the site path (`/staffroom/` on Pages, `/` locally and for Tauri later).
   Design tokens already live as CSS variables in `src/ui/tokens.css` (Calm preset values); M2 makes them themeable.
+- 2026-12: **M1 data + settings.** Dexie schema v1 (`src/data/db.ts`) with all §6 tables; features use small
+  repositories (`src/data/repositories.ts`), never Dexie directly. Settings is a single record (`id: "main"`);
+  missing fields are filled from defaults on load, so adding a setting later needs no migration.
+  Added `lessonLengthMinutes` (default 60) to settings. Zustand holds settings in memory.
+  Navigation uses a tiny hash router (`#/settings`) so it works on GitHub Pages and offline with no extra dependency.
+  A schema test fails if a table or index ever mentions pupils/students, as a guard for rule 1.

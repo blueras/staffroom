@@ -1,0 +1,115 @@
+/**
+ * Data model (CLAUDE.md §6). No table may hold pupil-level data:
+ * classes are codes only, and nothing here identifies a pupil.
+ */
+
+export type TimeOfDay = string // "HH:MM", 24-hour
+
+export type BankHolidayRegion = 'england-and-wales' | 'scotland' | 'northern-ireland'
+export type Phase = 'primary' | 'secondary' | 'sixth-form' | 'all-through' | 'other'
+export type EmailProvider = 'outlook' | 'gmail'
+export type TimetableMode = 'weekly' | 'weekAB'
+
+export interface Settings {
+  id: 'main'
+  firstName: string
+  role: string
+  phase: Phase
+  subjects: string[]
+  workingHours: { start: TimeOfDay; end: TimeOfDay }
+  stopWorkingTime: TimeOfDay
+  morningBriefTime: TimeOfDay
+  lessonLengthMinutes: number
+  emailProvider: EmailProvider
+  appThemeId: string
+  defaultResourceThemeId: string
+  timetableMode: TimetableMode
+  weekAStartDate?: string // ISO date, e.g. "2026-09-07"
+  bankHolidayRegion: BankHolidayRegion
+  updatedAt: string
+}
+
+export interface SchoolClass {
+  id: string
+  code: string // e.g. "10D" — never pupil names
+  yearGroup: string
+  subject: string
+  specId?: string
+  resourceThemeId?: string
+  colour: string
+}
+
+export interface TimetableSlot {
+  id: string
+  week: 'A' | 'B' | 'both'
+  day: 1 | 2 | 3 | 4 | 5
+  period: number
+  start: TimeOfDay
+  end: TimeOfDay
+  classId?: string
+  room?: string
+  type: 'lesson' | 'duty' | 'meeting' | 'free'
+}
+
+export interface CalendarEvent {
+  id: string
+  title: string
+  start: string // ISO date or date-time
+  end: string
+  source: 'ics' | 'manual' | 'bankHoliday'
+  kind: 'term' | 'holiday' | 'inset' | 'deadline' | 'meeting' | 'other'
+}
+
+export interface Lesson {
+  id: string
+  classId: string
+  date: string // ISO date
+  period: number
+  title: string
+  specPointIds: string[]
+  resourceIds: string[]
+  status: 'planned' | 'ready' | 'taught'
+  nextTimeNote?: string
+}
+
+export interface ImageCredit {
+  fileId: string
+  credit: string
+  licence: string
+  sourceUrl?: string
+}
+
+export interface Resource {
+  id: string
+  type: 'slides' | 'worksheet' | 'feedback' | 'emergency' | 'other'
+  title: string
+  tags: string[]
+  classIds: string[]
+  topic: string
+  specPointIds: string[]
+  themeId: string
+  content: unknown
+  sourceFileName?: string
+  version: number
+  createdAt: string
+  updatedAt: string
+  aiDraft: boolean
+  imageCredits: ImageCredit[]
+}
+
+/** Large binaries (images, original files) live here, not inside resources. */
+export interface StoredFile {
+  id: string
+  name: string
+  mimeType: string
+  blob: Blob
+  createdAt: string
+}
+
+export interface Task {
+  id: string
+  title: string
+  due?: string
+  done: boolean
+  linkedLessonId?: string
+}
