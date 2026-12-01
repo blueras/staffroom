@@ -1,0 +1,202 @@
+.page {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.headerSide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--colour-muted);
+}
+
+.badge {
+  padding: 2px var(--space-2);
+  font-weight: 700;
+  color: var(--colour-dark);
+  background: var(--colour-primary-tint);
+  border-radius: var(--radius-small);
+}
+
+.stopChip,
+.stopChipNow {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  margin: 0;
+  padding: 0 var(--space-3);
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.stopChip {
+  color: var(--colour-dark);
+  background: var(--colour-primary-tint);
+}
+
+.stopChipNow {
+  color: var(--colour-warn);
+  background: var(--colour-warn-bg);
+  border: var(--border-width) solid var(--colour-warn);
+}
+
+.setupCard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--colour-primary-tint);
+  border-radius: var(--radius);
+}
+
+.widgets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.widget {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--colour-surface);
+  border: var(--border-width) solid var(--colour-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hiddenWidget {
+  opacity: 0.6;
+  border-style: dashed;
+}
+
+.widgetHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.widgetTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--colour-primary);
+}
+
+.lessons,
+.simpleList,
+.todos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.simpleList li {
+  padding-bottom: var(--space-1);
+  border-bottom: var(--border-width) solid var(--colour-border);
+}
+
+.lesson {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  font: inherit;
+  color: var(--colour-text);
+  background: var(--colour-paper);
+  border: var(--border-width) solid var(--colour-border);
+  border-left: 6px solid var(--colour-muted);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.time {
+  display: grid;
+  font-weight: 700;
+}
+
+.time span {
+  font-weight: 400;
+  font-size: var(--font-size-caption);
+  color: var(--colour-muted);
+}
+
+.lessonMain {
+  display: grid;
+}
+
+.status_ready,
+.status_taught,
+.status_planned,
+.status_unplanned {
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status_ready,
+.status_taught {
+  color: var(--colour-accent);
+}
+
+.status_planned {
+  color: var(--colour-muted);
+}
+
+.status_unplanned {
+  color: var(--colour-warn);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.todos li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.todos li label {
+  flex: 1;
+}
+
+.done {
+  text-decoration: line-through;
+  color: var(--colour-muted);
+}
+
+.overdue {
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  color: var(--colour-warn);
+}

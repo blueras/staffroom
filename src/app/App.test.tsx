@@ -10,7 +10,7 @@ beforeEach(() => {
 describe('App', () => {
   it('greets a new user', async () => {
     render(<App />)
-    expect(await screen.findByRole('heading', { level: 1, name: 'Hello, Staffroom' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: /^Good (morning|afternoon|evening)$/ })).toBeInTheDocument()
   })
 
   it('keeps settings after the app is closed and reopened', async () => {
@@ -25,10 +25,10 @@ describe('App', () => {
     // "Close" the app: forget everything held in memory, then start again from storage.
     useSettingsStore.setState({ settings: DEFAULT_SETTINGS, status: 'loading' })
     await act(async () => {
-      window.location.hash = '#/home'
+      window.location.hash = '#/today'
     })
     render(<App />)
-    expect(await screen.findByRole('heading', { level: 1, name: 'Hello, Sam' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: /, Sam$/ })).toBeInTheDocument()
 
     await act(async () => {
       window.location.hash = '#/settings'

@@ -2,7 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import styles from './App.module.css'
 import { UpdatePrompt } from './UpdatePrompt'
 import { useHashRoute, type Route } from './useHashRoute'
-import { HomePage } from '../features/home/HomePage'
+import { TodayPage } from '../features/today/TodayPage'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { useSettingsStore } from '../features/settings/settingsStore'
 import { ThemesPage } from '../features/themes/ThemesPage'
@@ -16,7 +16,7 @@ import { usePlannerStore } from '../features/planner/plannerStore'
 import { useBackupStore } from '../sync/backupStore'
 
 const NAV: { route: Route; label: string }[] = [
-  { route: 'home', label: 'Home' },
+  { route: 'today', label: 'Today' },
   { route: 'planner', label: 'Planner' },
   { route: 'timetable', label: 'Timetable' },
   { route: 'calendar', label: 'School calendar' },
@@ -42,7 +42,8 @@ export function App() {
   }, [load, loadThemes, loadPlanner, initBackup])
 
   const pages: Record<Route, () => ReactNode> = {
-    home: () => <HomePage />,
+    today: () => <TodayPage />,
+    setup: () => <TodayPage />,
     planner: () => <PlannerPage />,
     timetable: () => <TimetablePage />,
     calendar: () => <CalendarPage />,
