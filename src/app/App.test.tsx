@@ -1,17 +1,39 @@
-import { render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { App } from './App'
+import { useSettingsStore } from '../features/settings/settingsStore'
+import { DEFAULT_SETTINGS } from '../data/settings'
 
-vi.mock('virtual:pwa-register/react', () => ({
-  useRegisterSW: () => ({
-    needRefresh: [false, () => {}],
-    offlineReady: [false, () => {}],
-    updateServiceWorker: () => Promise.resolve(),
-  }),
-}))
+beforeEach(() => {
+  useSettingsStore.setState({ settings: DEFAULT_SETTINGS, status: 'loading' })
+})
 
 describe('App', () => {
-  it('greets the user', () => {
+  it('greets a new user', async () => {
     render(<App />)
-    expect(screen.getByRole('heading', { level: 1, name: 'Hello, Staffroom' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hello, Staffroom' })).toBeInTheDocument()
+  })
+
+  it('keeps settings after the app is closed and reopened', async () => {
+    window.location.hash = '#/settings'
+    const first = render(<App />)
+    fireEvent.change(await screen.findByLabelText('First name'), { target: { value: 'Sam' } })
+    fireEvent.change(screen.getByLabelText(/Lesson length/), { target: { value: '50' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Save settings' }))
+    expect(await screen.findByText('✓ Saved')).toBeInTheDocument()
+    first.unmount()
+
+    // "Close" the app: forget everything held in memory, then start again from storage.
+    useSettingsStore.setState({ settings: DEFAULT_SETTINGS, status: 'loading' })
+    await act(async () => {
+      window.location.hash = '#/home'
+    })
+    render(<App />)
+    expect(await screen.findByRole('heading', { level: 1, name: 'Hello, Sam' })).toBeInTheDocument()
+
+    await act(async () => {
+      window.location.hash = '#/settings'
+      window.dispatchEvent(new HashChangeEvent('hashchange'))
+    })
+    expect(await screen.findByLabelText(/Lesson length/)).toHaveValue(50)
   })
 })

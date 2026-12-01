@@ -1,0 +1,43 @@
+import Dexie, { type Table } from 'dexie'
+import type {
+  CalendarEvent,
+  Lesson,
+  Resource,
+  SchoolClass,
+  Settings,
+  StoredFile,
+  Task,
+  TimetableSlot,
+} from './types'
+
+/**
+ * The on-device database (IndexedDB via Dexie).
+ * When the schema changes, add a new `this.version(n)` block below — never edit an old one.
+ * Indexes listed here are only the fields we search or sort by; all other fields are still stored.
+ */
+export class StaffroomDB extends Dexie {
+  settings!: Table<Settings, string>
+  classes!: Table<SchoolClass, string>
+  timetableSlots!: Table<TimetableSlot, string>
+  calendarEvents!: Table<CalendarEvent, string>
+  lessons!: Table<Lesson, string>
+  resources!: Table<Resource, string>
+  files!: Table<StoredFile, string>
+  tasks!: Table<Task, string>
+
+  constructor(name = 'staffroom') {
+    super(name)
+    this.version(1).stores({
+      settings: 'id',
+      classes: 'id, code',
+      timetableSlots: 'id, [week+day], classId',
+      calendarEvents: 'id, start, kind, source',
+      lessons: 'id, classId, date, [date+period], status',
+      resources: 'id, type, title, *tags, *classIds, topic, updatedAt',
+      files: 'id',
+      tasks: 'id, due, done, linkedLessonId',
+    })
+  }
+}
+
+export const db = new StaffroomDB()
