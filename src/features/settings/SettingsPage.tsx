@@ -5,6 +5,7 @@ import type { BankHolidayRegion, EmailProvider, Phase, TimetableMode } from '../
 import { requestPersistentStorage, type PersistState } from '../../platform/storage'
 import { useSettingsStore } from './settingsStore'
 import styles from './SettingsPage.module.css'
+import { BackupPanel } from '../../sync/BackupPanel'
 
 const PHASES: { value: Phase; label: string }[] = [
   { value: 'primary', label: 'Primary' },
@@ -225,6 +226,10 @@ export function SettingsPage() {
           </span>
         </div>
       </form>
+
+      <div className={styles.backup}>
+        <BackupPanel />
+      </div>
 
       <p className={styles.storage}>
         {persist === 'persisted' && '✓ Your browser will keep Staffroom’s data safe on this device.'}

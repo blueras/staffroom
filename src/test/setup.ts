@@ -14,5 +14,5 @@ vi.mock('virtual:pwa-register/react', () => ({
 afterEach(async () => {
   cleanup()
   await Promise.all(db.tables.map((t) => t.clear()))
-  window.location.hash = ''
+  if (typeof window !== 'undefined') window.location.hash = ''
 })

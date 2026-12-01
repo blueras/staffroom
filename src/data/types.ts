@@ -28,7 +28,24 @@ export interface Settings {
   bankHolidayRegion: BankHolidayRegion
   /** Google Fonts the user added by name; fetched once, then cached for offline use. */
   extraGoogleFonts: string[]
+  /** Lesson and break times. Period numbers match timetable slots. */
+  periods: Period[]
+  /** Spec files (public/data/specs) the user teaches from. */
+  specIds: string[]
+  /** True once the setup wizard has been finished or skipped. */
+  setupComplete: boolean
+  /** Today page layout: widget order and which are hidden. */
+  todayWidgets: { id: string; hidden: boolean }[]
+  /** Last app version whose "what's new" the user has seen. */
+  lastSeenVersion: string
   updatedAt: string
+}
+
+export interface Period {
+  period: number
+  label: string
+  start: TimeOfDay
+  end: TimeOfDay
 }
 
 export interface SchoolClass {

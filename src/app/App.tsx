@@ -8,6 +8,8 @@ import { useSettingsStore } from '../features/settings/settingsStore'
 import { ThemesPage } from '../features/themes/ThemesPage'
 import { ThemeApplier } from '../features/themes/ThemeApplier'
 import { useThemeStore } from '../features/themes/themeStore'
+import { BackupBanner } from '../sync/BackupBanner'
+import { useBackupStore } from '../sync/backupStore'
 
 const NAV: { route: Route; label: string }[] = [
   { route: 'home', label: 'Home' },
@@ -20,12 +22,15 @@ export function App() {
   const status = useSettingsStore((s) => s.status)
   const load = useSettingsStore((s) => s.load)
   const loadThemes = useThemeStore((s) => s.load)
+  const initBackup = useBackupStore((s) => s.init)
 
   useEffect(() => {
     void load().then(() => {
-      if (useSettingsStore.getState().status === 'ready') void loadThemes()
+      if (useSettingsStore.getState().status !== 'ready') return
+      void loadThemes()
+      void initBackup()
     })
-  }, [load, loadThemes])
+  }, [load, loadThemes, initBackup])
 
   const page = route === 'settings' ? <SettingsPage /> : route === 'themes' ? <ThemesPage /> : <HomePage />
 
@@ -58,6 +63,7 @@ export function App() {
             window instead.
           </p>
         )}
+        {status === 'ready' && <BackupBanner />}
         {status === 'ready' && page}
       </main>
       {status === 'ready' && <ThemeApplier />}

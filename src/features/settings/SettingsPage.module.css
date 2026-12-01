@@ -91,3 +91,7 @@
   font-size: var(--font-size-caption);
   color: var(--colour-muted);
 }
+
+.backup {
+  margin-top: var(--space-5);
+}
