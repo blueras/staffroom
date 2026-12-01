@@ -1,0 +1,122 @@
+.boardPage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  background: var(--colour-paper);
+  cursor: default;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--colour-paper);
+}
+
+.slideWrap {
+  width: min(100vw, calc(100vh * 16 / 9));
+}
+
+.slideWrap > div {
+  border: none;
+  border-radius: 0;
+}
+
+.blank {
+  position: absolute;
+  inset: 0;
+  background: var(--colour-dark);
+}
+
+.toolFace {
+  display: grid;
+  place-items: center;
+  gap: 4vh;
+  padding: 4vh 4vw;
+  text-align: center;
+}
+
+.toolTitle {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: max(6vh, 48px);
+  color: var(--colour-primary);
+}
+
+.timer,
+.timerDone,
+.showme {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.timer {
+  font-size: 34vh;
+  color: var(--colour-primary);
+}
+
+.timerDone {
+  font-size: 18vh;
+  color: var(--colour-warn);
+}
+
+.showme {
+  font-size: 40vh;
+  color: var(--colour-accent);
+}
+
+.teams {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(28vw, 1fr));
+  gap: 2vh 3vw;
+  width: 90vw;
+  font-size: max(4.5vh, 32px);
+}
+
+.teams li {
+  display: grid;
+  gap: 1vh;
+  padding: 2vh;
+  text-align: left;
+  background: var(--colour-surface);
+  border: var(--border-width) solid var(--colour-border);
+  border-radius: var(--radius);
+}
+
+.teams strong {
+  color: var(--colour-primary);
+}
+
+.waiting,
+.waitingPage {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: max(5vh, 48px);
+  color: var(--colour-muted);
+}
+
+.waitingPage {
+  display: grid;
+  place-items: center;
+}
+
+.fullscreenHint {
+  position: fixed;
+  left: 50%;
+  bottom: 3vh;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 12px 20px;
+  font-size: 20px;
+  color: var(--colour-surface);
+  background: var(--colour-dark);
+  border-radius: 999px;
+  pointer-events: none;
+}

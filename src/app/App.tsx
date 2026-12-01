@@ -17,6 +17,8 @@ import { usePlannerStore } from '../features/planner/plannerStore'
 import { useAiStore } from '../ai/aiStore'
 import { LibraryPage } from '../features/library/LibraryPage'
 import { useLibraryStore } from '../features/library/libraryStore'
+import { BoardPage } from '../features/present/BoardPage'
+import { PresenterPage } from '../features/present/PresenterPage'
 import { useBackupStore } from '../sync/backupStore'
 
 const NAV: { route: Route; label: string }[] = [
@@ -38,6 +40,8 @@ export function App() {
   const loadPlanner = usePlannerStore((s) => s.load)
 
   useEffect(() => {
+    // The pupil view needs nothing from storage: everything it shows comes from the presenter.
+    if (window.location.hash.startsWith('#/board')) return
     void load().then(() => {
       const { status: loaded, settings } = useSettingsStore.getState()
       if (loaded !== 'ready') return
@@ -60,12 +64,23 @@ export function App() {
     library: () => <LibraryPage />,
     emergency: () => <TodayPage />,
     feedback: () => <TodayPage />,
-    present: () => <TodayPage />,
-    board: () => <TodayPage />,
+    present: () => <PresenterPage />,
+    board: () => <BoardPage />,
     themes: () => <ThemesPage />,
     settings: () => <SettingsPage />,
   }
   const page = pages[route]()
+
+  // The pupil view and presenter view are full-screen: no menus, banners or app chrome.
+  if (route === 'board') return <BoardPage />
+  if (route === 'present') {
+    return (
+      <>
+        {status === 'ready' && <ThemeApplier />}
+        <main>{status === 'ready' ? page : <p role="status">Loading…</p>}</main>
+      </>
+    )
+  }
 
   return (
     <div className={styles.shell}>
