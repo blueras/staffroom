@@ -26,7 +26,11 @@ export const useSettingsStore = create<SettingsState>((set, get) => ({
     set({ settings: await saveSettings(db, input) })
   },
   async update(changes) {
-    const { id: _id, updatedAt: _updatedAt, ...current } = get().settings
-    set({ settings: await saveSettings(db, { ...current, ...changes }) })
+    // Apply straight away (so quick successive changes build on each other), then save.
+    const next = { ...get().settings, ...changes }
+    set({ settings: next })
+    const { id: _id, updatedAt: _updatedAt, ...input } = next
+    const saved = await saveSettings(db, input)
+    set({ settings: { ...get().settings, updatedAt: saved.updatedAt } })
   },
 }))

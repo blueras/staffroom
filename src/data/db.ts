@@ -28,6 +28,8 @@ export class StaffroomDB extends Dexie {
   tasks!: Table<Task, string>
   themes!: Table<Theme, string>
   fonts!: Table<UploadedFont, string>
+  /** Device-only values (backup folder, last backup time). Never backed up. */
+  meta!: Table<{ key: string; value: unknown }, string>
 
   constructor(name = 'staffroom') {
     super(name)
@@ -45,6 +47,10 @@ export class StaffroomDB extends Dexie {
     this.version(2).stores({
       themes: 'id, name, updatedAt',
       fonts: 'id, family',
+    })
+    // v3 (M3): device-only values such as the backup folder handle.
+    this.version(3).stores({
+      meta: 'key',
     })
   }
 }

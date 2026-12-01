@@ -1,0 +1,99 @@
+.page {
+  max-width: 980px;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.classList,
+.periodList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.classRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  background: var(--colour-paper);
+  border-left: 6px solid var(--colour-muted);
+  border-radius: var(--radius-small);
+}
+
+.classRow strong {
+  min-width: 4em;
+  font-size: 1.125rem;
+}
+
+.classRow > span {
+  flex: 1;
+  color: var(--colour-muted);
+}
+
+.inlineSelect select {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  font: inherit;
+  color: var(--colour-text);
+  background: var(--colour-surface);
+  border: var(--border-width) solid var(--colour-muted);
+  border-radius: var(--radius-small);
+}
+
+.periodRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.gridScroll {
+  overflow-x: auto;
+}
+
+.grid {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: separate;
+  border-spacing: 4px;
+}
+
+.grid th {
+  text-align: left;
+  font-size: var(--font-size-caption);
+  color: var(--colour-muted);
+}
+
+.grid tbody th {
+  display: grid;
+  font-size: var(--font-size-body);
+  color: var(--colour-text);
+}
+
+.grid td {
+  padding: var(--space-1);
+  vertical-align: top;
+  background: var(--colour-paper);
+  border-radius: var(--radius-small);
+}
+
+.grid td select,
+.room {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  font: inherit;
+  color: var(--colour-text);
+  background: var(--colour-surface);
+  border: var(--border-width) solid var(--colour-border);
+  border-radius: var(--radius-small);
+}
+
+.room {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-caption);
+}

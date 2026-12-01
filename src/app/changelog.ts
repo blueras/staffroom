@@ -1,0 +1,29 @@
+/** "What's new" entries shown on Today after an update. Newest first. Plain, short, British English. */
+export const CHANGELOG: { version: string; items: string[] }[] = [
+  {
+    version: '0.4.0',
+    items: [
+      'Today page: your lessons, duties, to-dos and what’s coming up, all in one place.',
+      'Planner, Timetable and School calendar, with Week A/B, holidays, INSET days and bank holidays.',
+      'Backups to your OneDrive folder, with one-click restore.',
+      'A setup guide for new users.',
+    ],
+  },
+  { version: '0.3.0', items: ['Themes: 18 looks, 26 fonts and your own custom themes.'] },
+  { version: '0.2.0', items: ['Settings that stay saved on your device.'] },
+]
+
+export function compareVersions(a: string, b: string): number {
+  const pa = a.split('.').map(Number)
+  const pb = b.split('.').map(Number)
+  for (let i = 0; i < 3; i++) {
+    const d = (pa[i] || 0) - (pb[i] || 0)
+    if (d) return Math.sign(d)
+  }
+  return 0
+}
+
+export function newSince(lastSeen: string) {
+  if (!lastSeen) return CHANGELOG.slice(0, 1)
+  return CHANGELOG.filter((e) => compareVersions(e.version, lastSeen) > 0)
+}

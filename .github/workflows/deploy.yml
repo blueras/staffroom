@@ -5,6 +5,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call: # run by update-data.yml after it refreshes data
 
 permissions:
   contents: read
@@ -21,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -28,6 +31,12 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm test
+      - name: Refresh bank holidays (keeps the committed copy if GOV.UK is unreachable)
+        continue-on-error: true
+        run: |
+          curl -fsSL --retry 3 https://www.gov.uk/bank-holidays.json -o /tmp/bh.json
+          jq -e '."england-and-wales".events | length > 0' /tmp/bh.json > /dev/null
+          jq . /tmp/bh.json > public/data/bank-holidays.json
       - name: Build
         run: npm run build
         env:

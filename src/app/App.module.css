@@ -60,8 +60,9 @@
 
 .main {
   padding: var(--space-5) var(--space-4);
-  max-width: 820px;
+  max-width: 1180px;
   width: 100%;
+  min-width: 0;
 }
 
 .error {

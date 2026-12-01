@@ -275,11 +275,11 @@ on the live site.
 - **M1 Data + settings (done 2026-12):** Dexie schema and repositories, settings screen. ✅ when data survives closing the app.
 - **M2 Theme engine (done 2026-12):** tokens as CSS variables, six presets with self-hosted fonts, live switching, contrast
   checker. ✅ when switching presets restyles everything and a grep finds no hard-coded colours in components.
-- **M3 Backup + restore** to a chosen folder. ✅ when clearing site data then restoring brings everything back.
-- **M4 Setup wizard.** ✅ when a brand-new user reaches a populated Today screen.
-- **M5 Planner + calendar:** Week A/B timetable, .ics file import, update robot for bank holidays.
+- **M3 Backup + restore (done 2026-12)** to a chosen folder. ✅ when clearing site data then restoring brings everything back.
+- **M4 Setup wizard (done 2026-12).** ✅ when a brand-new user reaches a populated Today screen.
+- **M5 Planner + calendar (done 2026-12):** Week A/B timetable, .ics file import, update robot for bank holidays.
   ✅ when holidays and INSET show correctly with no lessons on them.
-- **M6 Today hub.** ✅ when everything on it comes from real data.
+- **M6 Today hub (done 2026-12).** ✅ when everything on it comes from real data.
 - **M7 Library + import.** ✅ when importing a folder of 20 files works without freezing.
 - **M8 AI layer:** providers, fallback, sanitiser tests, JSON validation, cache. ✅ when a failing provider
   falls back automatically, and an offline device shows the friendly message.
@@ -350,3 +350,25 @@ on the live site.
   (none/soft/strong/block), heading styles (numbered-dot/underline/plain) and background decoration (rings/dots/none).
   Dexie v2 adds `themes` and `fonts` tables; settings gained `extraGoogleFonts`. The applied theme's CSS variables are
   cached in localStorage so the app starts in the right look.
+- 2026-12: **Working style change:** the owner prefers several milestones per pull request (one commit per
+  milestone). M3–M6 were delivered together.
+- 2026-12: **M3 backup.** `src/sync/`: backups are an allow-list of tables (`BACKUP_TABLES` + blob tables `files`,
+  `fonts`); the `meta` table (device-only: folder handle, last backup time) and future AI keys are never included.
+  Folder layout: `staffroom-backup-YYYY-MM-DD.json` (one per day, newest 14 kept) + `files/<table>-<id>` blobs
+  written once and pruned when no kept backup uses them. Single-file download (blobs embedded as data URLs) for
+  browsers without `showDirectoryPicker`. Auto-backup on first open each day when the browser still grants
+  permission; otherwise a one-click banner. Restore replaces all backed-up tables and reloads.
+- 2026-12: **M5 planner.** Dates are local `YYYY-MM-DD` strings (`src/features/planner/dates.ts`). Week A/B counts
+  calendar weeks from `weekAStartDate`; optional `weekABSkipsHolidays` stops weeks with no school days from
+  advancing the rotation. No lessons on weekends, bank holidays, or `holiday`/`inset` calendar events. Periods
+  (including breaks) live in `settings.periods`. `.ics` import guesses each event's kind from its title and the user
+  confirms before saving; repeating events are taken at their first date only. Class colours use the Okabe–Ito
+  palette and are always shown with the class code. Bank holidays: `update-data.yml` (weekly, Mondays) commits
+  `public/data/bank-holidays.json` + `data-updated.json` and calls `deploy.yml` (now also `workflow_call`, checks out
+  `main`, and refreshes bank holidays at build time as well).
+- 2026-12: **M6 Today.** Widgets: lessons, duties, to-dos, coming up (7 days), quick links, what's new
+  (`src/app/changelog.ts`, shown since `settings.lastSeenVersion`). Layout saved in `settings.todayWidgets`.
+  `settingsStore.update()` now applies changes immediately, then saves.
+- 2026-12: **M4 setup.** Route `#/setup`; brand-new users (no saved settings) are sent there automatically. Six
+  skippable steps reuse the real editors (classes, timetable, calendar import, theme gallery, backup panel).
+  Spec list reads `public/data/specs/index.json` (empty until the owner adds official spec files).

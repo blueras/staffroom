@@ -1,16 +1,26 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import styles from './App.module.css'
 import { UpdatePrompt } from './UpdatePrompt'
 import { useHashRoute, type Route } from './useHashRoute'
-import { HomePage } from '../features/home/HomePage'
+import { TodayPage } from '../features/today/TodayPage'
+import { SetupWizard } from '../features/setup/SetupWizard'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { useSettingsStore } from '../features/settings/settingsStore'
 import { ThemesPage } from '../features/themes/ThemesPage'
 import { ThemeApplier } from '../features/themes/ThemeApplier'
 import { useThemeStore } from '../features/themes/themeStore'
+import { BackupBanner } from '../sync/BackupBanner'
+import { PlannerPage } from '../features/planner/PlannerPage'
+import { TimetablePage } from '../features/planner/TimetablePage'
+import { CalendarPage } from '../features/planner/CalendarPage'
+import { usePlannerStore } from '../features/planner/plannerStore'
+import { useBackupStore } from '../sync/backupStore'
 
 const NAV: { route: Route; label: string }[] = [
-  { route: 'home', label: 'Home' },
+  { route: 'today', label: 'Today' },
+  { route: 'planner', label: 'Planner' },
+  { route: 'timetable', label: 'Timetable' },
+  { route: 'calendar', label: 'School calendar' },
   { route: 'themes', label: 'Themes' },
   { route: 'settings', label: 'Settings' },
 ]
@@ -20,14 +30,31 @@ export function App() {
   const status = useSettingsStore((s) => s.status)
   const load = useSettingsStore((s) => s.load)
   const loadThemes = useThemeStore((s) => s.load)
+  const initBackup = useBackupStore((s) => s.init)
+  const loadPlanner = usePlannerStore((s) => s.load)
 
   useEffect(() => {
     void load().then(() => {
-      if (useSettingsStore.getState().status === 'ready') void loadThemes()
+      const { status: loaded, settings } = useSettingsStore.getState()
+      if (loaded !== 'ready') return
+      // A brand-new user (nothing saved yet) starts with the setup wizard.
+      if (!settings.setupComplete && !settings.updatedAt) window.location.hash = '#/setup'
+      void loadThemes()
+      void loadPlanner()
+      void initBackup()
     })
-  }, [load, loadThemes])
+  }, [load, loadThemes, loadPlanner, initBackup])
 
-  const page = route === 'settings' ? <SettingsPage /> : route === 'themes' ? <ThemesPage /> : <HomePage />
+  const pages: Record<Route, () => ReactNode> = {
+    today: () => <TodayPage />,
+    setup: () => <SetupWizard />,
+    planner: () => <PlannerPage />,
+    timetable: () => <TimetablePage />,
+    calendar: () => <CalendarPage />,
+    themes: () => <ThemesPage />,
+    settings: () => <SettingsPage />,
+  }
+  const page = pages[route]()
 
   return (
     <div className={styles.shell}>
@@ -58,6 +85,7 @@ export function App() {
             window instead.
           </p>
         )}
+        {status === 'ready' && route !== 'setup' && <BackupBanner />}
         {status === 'ready' && page}
       </main>
       {status === 'ready' && <ThemeApplier />}
