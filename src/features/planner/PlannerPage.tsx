@@ -84,7 +84,9 @@ export function PlannerPage() {
               {day.status.kind !== 'school' ? (
                 <p className={styles.closed}>
                   <strong>{NO_LESSONS[day.status.kind]}</strong>
-                  {day.status.label && day.status.label !== NO_LESSONS[day.status.kind] && <span>{day.status.label}</span>}
+                  {day.status.label && day.status.label.toLowerCase() !== NO_LESSONS[day.status.kind].toLowerCase() && (
+                    <span>{day.status.label}</span>
+                  )}
                   <span className={styles.closedNote}>No lessons</span>
                 </p>
               ) : (

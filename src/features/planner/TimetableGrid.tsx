@@ -82,11 +82,11 @@ export function TimetableGrid() {
                   const cls = classes.find((c) => c.id === slot?.classId)
                   return (
                     <td key={d} style={cls ? { boxShadow: `inset 5px 0 0 ${classColourHex(cls.colour)}` } : undefined}>
-                      <label>
-                        <span className={ui.visuallyHidden}>
-                          {d} {p.label}
-                        </span>
-                        <select value={value} onChange={(e) => void setCell(i + 1, p.period, e.target.value)}>
+                      <select
+                        aria-label={`${d} ${p.label}`}
+                        value={value}
+                        onChange={(e) => void setCell(i + 1, p.period, e.target.value)}
+                      >
                           <option value="">—</option>
                           {classes.map((c) => (
                             <option key={c.id} value={`class:${c.id}`}>
@@ -96,14 +96,10 @@ export function TimetableGrid() {
                           <option value="duty">Duty</option>
                           <option value="meeting">Meeting</option>
                           <option value="free">Free</option>
-                        </select>
-                      </label>
+                      </select>
                       {slot && slot.type !== 'free' && (
-                        <label>
-                          <span className={ui.visuallyHidden}>
-                            Room or place for {d} {p.label}
-                          </span>
                           <input
+                            aria-label={`Room or place for ${d} ${p.label}`}
                             className={styles.room}
                             defaultValue={slot.room ?? ''}
                             placeholder="Room"
@@ -113,7 +109,6 @@ export function TimetableGrid() {
                               if (room !== slot.room) void saveSlot({ ...slot, room })
                             }}
                           />
-                        </label>
                       )}
                     </td>
                   )

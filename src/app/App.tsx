@@ -3,6 +3,7 @@ import styles from './App.module.css'
 import { UpdatePrompt } from './UpdatePrompt'
 import { useHashRoute, type Route } from './useHashRoute'
 import { TodayPage } from '../features/today/TodayPage'
+import { SetupWizard } from '../features/setup/SetupWizard'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { useSettingsStore } from '../features/settings/settingsStore'
 import { ThemesPage } from '../features/themes/ThemesPage'
@@ -34,7 +35,10 @@ export function App() {
 
   useEffect(() => {
     void load().then(() => {
-      if (useSettingsStore.getState().status !== 'ready') return
+      const { status: loaded, settings } = useSettingsStore.getState()
+      if (loaded !== 'ready') return
+      // A brand-new user (nothing saved yet) starts with the setup wizard.
+      if (!settings.setupComplete && !settings.updatedAt) window.location.hash = '#/setup'
       void loadThemes()
       void loadPlanner()
       void initBackup()
@@ -43,7 +47,7 @@ export function App() {
 
   const pages: Record<Route, () => ReactNode> = {
     today: () => <TodayPage />,
-    setup: () => <TodayPage />,
+    setup: () => <SetupWizard />,
     planner: () => <PlannerPage />,
     timetable: () => <TimetablePage />,
     calendar: () => <CalendarPage />,
@@ -81,7 +85,7 @@ export function App() {
             window instead.
           </p>
         )}
-        {status === 'ready' && <BackupBanner />}
+        {status === 'ready' && route !== 'setup' && <BackupBanner />}
         {status === 'ready' && page}
       </main>
       {status === 'ready' && <ThemeApplier />}

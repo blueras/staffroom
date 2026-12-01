@@ -70,8 +70,9 @@ describe('Today', () => {
   it('ticks off to-dos', async () => {
     render(<App />)
     const todos = await screen.findByRole('region', { name: 'To-dos' })
+    const box = await within(todos).findByRole('checkbox', { name: 'Mark Y9 tests' })
     await act(async () => {
-      fireEvent.click(within(todos).getByRole('checkbox', { name: 'Mark Y9 tests' }))
+      fireEvent.click(box)
     })
     expect((await db.tasks.get('t1'))?.done).toBe(true)
   })

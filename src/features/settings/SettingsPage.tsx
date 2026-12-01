@@ -61,13 +61,13 @@ export function SettingsPage() {
   }
 
   return (
-    <section aria-labelledby="settings-heading">
+    <section aria-labelledby="settings-heading" className={styles.page}>
       <PageHeading>
         <span id="settings-heading">Settings</span>
       </PageHeading>
       <p className={styles.intro}>
         Everything here is saved on this device only. You can change it at any time. To change how Staffroom
-        looks, go to <a href="#/themes">Themes</a>.
+        looks, go to <a href="#/themes">Themes</a>. You can also <a href="#/setup">run the setup guide again</a>.
       </p>
 
       <form onSubmit={onSubmit} className={styles.form}>

@@ -95,3 +95,7 @@
 .backup {
   margin-top: var(--space-5);
 }
+
+.page {
+  max-width: 820px;
+}

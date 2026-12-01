@@ -1,3 +1,4 @@
+import { seedSetUpUser } from '../../test/setup'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { App } from '../../app/App'
 import { DEFAULT_SETTINGS } from '../../data/settings'
@@ -5,7 +6,8 @@ import { db } from '../../data/db'
 import { useSettingsStore } from '../settings/settingsStore'
 import { useThemeStore } from './themeStore'
 
-beforeEach(() => {
+beforeEach(async () => {
+  await seedSetUpUser()
   useSettingsStore.setState({ settings: DEFAULT_SETTINGS, status: 'loading' })
   useThemeStore.setState({ customThemes: [], extraFonts: [], preview: null })
   window.location.hash = '#/themes'

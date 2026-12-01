@@ -1,0 +1,102 @@
+.page {
+  max-width: 980px;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stepButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3) 0 var(--space-1);
+  font: inherit;
+  color: var(--colour-text);
+  background: var(--colour-surface);
+  border: var(--border-width) solid var(--colour-border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.stepButton[aria-current='step'] {
+  font-weight: 700;
+  color: var(--colour-dark);
+  background: var(--colour-primary-tint);
+  border-color: var(--colour-primary);
+}
+
+.stepNumber {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-weight: 700;
+  color: var(--colour-surface);
+  background: var(--colour-primary);
+  border-radius: 50%;
+}
+
+.body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--colour-surface);
+  border: var(--border-width) solid var(--colour-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stepHeading {
+  margin: 0;
+  font-size: 1.375rem;
+  color: var(--colour-primary);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.fieldset legend {
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.restore {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}

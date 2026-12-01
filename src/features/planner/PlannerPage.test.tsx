@@ -1,3 +1,4 @@
+import { seedSetUpUser } from '../../test/setup'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { App } from '../../app/App'
 import { db } from '../../data/db'
@@ -6,7 +7,8 @@ import { useSettingsStore } from '../settings/settingsStore'
 import { mondayOf, today } from './dates'
 import { usePlannerStore } from './plannerStore'
 
-beforeEach(() => {
+beforeEach(async () => {
+  await seedSetUpUser()
   useSettingsStore.setState({ settings: DEFAULT_SETTINGS, status: 'loading' })
   usePlannerStore.setState({ classes: [], slots: [], events: [], lessons: [], tasks: [], bankHolidays: [] })
   vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('{}', { status: 404 }))
