@@ -1,0 +1,41 @@
+/*
+  Design tokens. Every colour, font, radius and spacing value used by components
+  comes from here. In M2 the theme engine will write these variables at runtime
+  from the chosen theme; these defaults match the "Calm (Plum & Olive)" preset.
+*/
+:root {
+  --colour-dark: #3e1a40;
+  --colour-primary: #5b2a5e;
+  --colour-primary-tint: #eadfeb;
+  --colour-accent: #6b7a2e;
+  --colour-accent-light: #c9d38e;
+  --colour-paper: #f7f6f3;
+  --colour-surface: #ffffff;
+  --colour-text: #241b26;
+  --colour-muted: #5e5563;
+  --colour-border: #e4dde5;
+  --colour-warn: #7a4a00;
+  --colour-warn-bg: #fff1db;
+
+  /* Lexend is self-hosted in M2; until then fall back to system fonts. */
+  --font-heading: 'Lexend', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-body: 'Lexend', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+
+  --font-size-body: 16px;
+  --font-size-caption: 13px;
+  --font-size-h1: 2.25rem;
+
+  --radius: 16px;
+  --radius-small: 10px;
+  --border-width: 1px;
+  --shadow: none;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+
+  --touch-target: 44px;
+  --focus-ring: 3px solid var(--colour-accent);
+}
