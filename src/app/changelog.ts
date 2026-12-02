@@ -1,6 +1,14 @@
 /** "What's new" entries shown on Today after an update. Newest first. Plain, short, British English. */
 export const CHANGELOG: { version: string; items: string[] }[] = [
   {
+    version: '0.10.0',
+    items: [
+      'Specifications: add any exam board spec from its PDF, Word file or pasted text.',
+      'Create from spec: lessons, worksheets, quizzes, starters, homework and knowledge organisers for the spec points you choose, with easy-language and stretch versions.',
+      'Link spec points to classes and lessons.',
+    ],
+  },
+  {
     version: '0.9.0',
     items: [
       'Emergency lesson: a no-tech plan in seconds, even offline.',

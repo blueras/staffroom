@@ -15,7 +15,10 @@ import { useLibraryStore } from '../features/library/libraryStore'
 import { BoardPage } from '../features/present/BoardPage'
 import { useBriefNotifications } from '../features/brief/useBriefNotifications'
 import { useBackupStore } from '../sync/backupStore'
+import { useSpecStore } from '../features/specs/specStore'
 
+const CreatePage = lazy(() => import('../features/create/CreatePage').then((m) => ({ default: m.CreatePage })))
+const SpecsPage = lazy(() => import('../features/specs/SpecsPage').then((m) => ({ default: m.SpecsPage })))
 const LibraryPage = lazy(() => import('../features/library/LibraryPage').then((m) => ({ default: m.LibraryPage })))
 const PresenterPage = lazy(() => import('../features/present/PresenterPage').then((m) => ({ default: m.PresenterPage })))
 const EmergencyPage = lazy(() => import('../features/emergency/EmergencyPage').then((m) => ({ default: m.EmergencyPage })))
@@ -30,9 +33,11 @@ const NAV: { route: Route; label: string }[] = [
   { route: 'planner', label: 'Planner' },
   { route: 'timetable', label: 'Timetable' },
   { route: 'calendar', label: 'School calendar' },
+  { route: 'create', label: 'Create from spec' },
   { route: 'library', label: 'Library' },
   { route: 'emergency', label: 'Emergency lesson' },
   { route: 'feedback', label: 'Class feedback' },
+  { route: 'specs', label: 'Specifications' },
   { route: 'themes', label: 'Themes' },
   { route: 'settings', label: 'Settings' },
 ]
@@ -58,6 +63,7 @@ export function App() {
       void loadPlanner()
       void useAiStore.getState().load()
       void useLibraryStore.getState().load()
+      void useSpecStore.getState().load()
       void initBackup()
     })
   }, [load, loadThemes, loadPlanner, initBackup])
@@ -69,6 +75,8 @@ export function App() {
     timetable: () => <TimetablePage />,
     calendar: () => <CalendarPage />,
     library: () => <LibraryPage />,
+    create: () => <CreatePage />,
+    specs: () => <SpecsPage />,
     emergency: () => <EmergencyPage />,
     feedback: () => <FeedbackPage />,
     present: () => <PresenterPage />,

@@ -9,7 +9,7 @@ import { PeriodsEditor } from '../planner/PeriodsEditor'
 import { TimetableGrid } from '../planner/TimetableGrid'
 import { WeekPatternSettings } from '../planner/TimetablePage'
 import { useSettingsStore } from '../settings/settingsStore'
-import { loadSpecIndex, type SpecSummary } from '../specs/specs'
+import { specLabel, useSpecStore } from '../specs/specStore'
 import { ThemeGallery } from '../themes/ThemeGallery'
 import { allThemes, findTheme, useThemeStore } from '../themes/themeStore'
 import type { Phase } from '../../data/types'
@@ -196,36 +196,36 @@ function Teach() {
 function Specs() {
   const specIds = useSettingsStore((s) => s.settings.specIds)
   const update = useSettingsStore((s) => s.update)
-  const [specs, setSpecs] = useState<SpecSummary[] | null>(null)
-  useEffect(() => {
-    void loadSpecIndex().then(setSpecs)
-  }, [])
-
-  if (!specs) return <p className={ui.muted}>Loading…</p>
-  if (!specs.length) {
-    return (
-      <p className={ui.muted}>
-        No exam specifications have been added to Staffroom yet. They are only ever added from official exam board
-        documents, never made up, so this list starts empty. You can skip this step and tick yours later.
-      </p>
-    )
-  }
+  const specs = useSpecStore((s) => s.specs)
   return (
-    <fieldset className={styles.fieldset}>
-      <legend>Tick the specifications you teach</legend>
-      {specs.map((s) => (
-        <label key={s.id} className={ui.check}>
-          <input
-            type="checkbox"
-            checked={specIds.includes(s.id)}
-            onChange={(e) =>
-              void update({ specIds: e.target.checked ? [...specIds, s.id] : specIds.filter((x) => x !== s.id) })
-            }
-          />
-          {s.board} {s.qualification} ({s.code})
-        </label>
-      ))}
-    </fieldset>
+    <div className={ui.form}>
+      <p className={ui.muted}>
+        Staffroom makes lessons and resources from your exam board specifications. It only ever uses spec points copied
+        from the official documents, never made-up ones.
+      </p>
+      {specs.length > 0 ? (
+        <fieldset className={styles.fieldset}>
+          <legend>Tick the specifications you teach</legend>
+          {specs.map((s) => (
+            <label key={s.id} className={ui.check}>
+              <input
+                type="checkbox"
+                checked={specIds.includes(s.id)}
+                onChange={(e) => void update({ specIds: e.target.checked ? [...specIds, s.id] : specIds.filter((x) => x !== s.id) })}
+              />
+              {specLabel(s)}
+            </label>
+          ))}
+        </fieldset>
+      ) : (
+        <p className={ui.text}>None added yet. You can add them now (it opens in a new tab) or skip this and add them later in Specifications.</p>
+      )}
+      <div className={ui.row}>
+        <a className={ui.secondary} href="#/specs" target="_blank" rel="noreferrer">
+          Add a specification<span className={ui.visuallyHidden}> (opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
   )
 }
 

@@ -7,6 +7,8 @@ import { parseISODate } from './dates'
 import { usePlannerStore } from './plannerStore'
 import { go } from '../../app/useHashRoute'
 import { searchResources, useLibraryStore } from '../library/libraryStore'
+import { useSpecStore } from '../specs/specStore'
+import { specPointId } from '../create/make'
 import type { ScheduleItem } from './schedule'
 
 interface Props {
@@ -23,6 +25,9 @@ export function LessonDialog({ date, item, onClose }: Props) {
   const [status, setStatus] = useState<Lesson['status']>(existing?.status ?? 'planned')
   const [nextTimeNote, setNextTimeNote] = useState(existing?.nextTimeNote ?? '')
   const [resourceIds, setResourceIds] = useState<string[]>(existing?.resourceIds ?? [])
+  const [specPointIds, setSpecPointIds] = useState<string[]>(existing?.specPointIds ?? [])
+  const [findPoint, setFindPoint] = useState('')
+  const spec = useSpecStore((s) => s.specs.find((x) => x.id === item.schoolClass?.specId))
   const [find, setFind] = useState('')
   const resources = useLibraryStore((s) => s.resources)
   const linked = resourceIds.map((id) => resources.find((r) => r.id === id)).filter((r) => r !== undefined)
@@ -47,7 +52,7 @@ export function LessonDialog({ date, item, onClose }: Props) {
       date,
       period: item.period.period,
       title: title.trim() || 'Lesson',
-      specPointIds: existing?.specPointIds ?? [],
+      specPointIds,
       resourceIds,
       status,
       nextTimeNote: nextTimeNote.trim() || undefined,
@@ -81,6 +86,55 @@ export function LessonDialog({ date, item, onClose }: Props) {
           <span className={ui.hint}>Where you got to, what to pick up. No pupil names.</span>
           <textarea rows={3} value={nextTimeNote} onChange={(e) => setNextTimeNote(e.target.value)} />
         </label>
+        {spec && (
+          <fieldset className={ui.plainFieldset}>
+            <legend className={ui.subheading}>Spec points</legend>
+            <div className={ui.row}>
+              {specPointIds.map((id) => (
+                <button key={id} type="button" className={ui.chip} aria-pressed onClick={() => setSpecPointIds(specPointIds.filter((x) => x !== id))}>
+                  {id.split(':').pop()} ✕<span className={ui.visuallyHidden}> remove</span>
+                </button>
+              ))}
+            </div>
+            <label className={ui.field}>
+              <span>Add a spec point</span>
+              <input type="search" value={findPoint} onChange={(e) => setFindPoint(e.target.value)} placeholder="Number or words" />
+            </label>
+            {findPoint.trim() && (
+              <div className={ui.row}>
+                {spec.points
+                  .filter((p) => `${p.ref} ${p.title}`.toLowerCase().includes(findPoint.toLowerCase()))
+                  .filter((p) => !specPointIds.includes(specPointId(spec.id, p.ref)))
+                  .slice(0, 6)
+                  .map((p) => (
+                    <button key={p.ref} type="button" className={ui.chip} onClick={() => {
+                      setSpecPointIds([...specPointIds, specPointId(spec.id, p.ref)])
+                      setFindPoint('')
+                    }}>
+                      + {p.ref} {p.title.slice(0, 50)}
+                    </button>
+                  ))}
+              </div>
+            )}
+            <div className={ui.row}>
+              <button
+                type="button"
+                className={ui.secondary}
+                onClick={() =>
+                  go('create', {
+                    classId,
+                    spec: spec.id,
+                    points: specPointIds.filter((id) => id.startsWith(`${spec.id}:`)).map((id) => id.slice(spec.id.length + 1)).join(','),
+                    date,
+                    period: String(item.period.period),
+                  })
+                }
+              >
+                Create resources from the spec
+              </button>
+            </div>
+          </fieldset>
+        )}
         <fieldset className={ui.plainFieldset}>
           <legend className={ui.subheading}>Resources for this lesson</legend>
           {linked.length > 0 ? (
