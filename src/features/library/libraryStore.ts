@@ -204,7 +204,7 @@ export function resourceText(r: Resource): string {
             ...(c.sheet ? [c.sheet.title, ...c.sheet.sections.flatMap((s) => [s.heading, ...s.blocks.map(blockText)])] : []),
           ].join(' ')
         : ''
-  return [r.title, r.topic, r.tags.join(' '), r.sourceFileName ?? '', body].join(' ').toLowerCase()
+  return [r.title, r.topic, r.tags.join(' '), r.specPointIds.map((id) => id.split(':').pop()).join(' '), r.sourceFileName ?? '', body].join(' ').toLowerCase()
 }
 
 export interface LibraryFilter {

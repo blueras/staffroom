@@ -4,6 +4,7 @@ import { useSettingsStore } from '../settings/settingsStore'
 import { CLASS_COLOURS, classColourHex } from './classColours'
 import { usePlannerStore } from './plannerStore'
 import { allThemes, useThemeStore } from '../themes/themeStore'
+import { specLabel, useSpecStore } from '../specs/specStore'
 import styles from './Timetable.module.css'
 
 /** Add, edit and remove classes. Classes are codes only: never pupil names. */
@@ -13,6 +14,7 @@ export function ClassesEditor() {
   const deleteClass = usePlannerStore((s) => s.deleteClass)
   const subjects = useSettingsStore((s) => s.settings.subjects)
   const customThemes = useThemeStore((s) => s.customThemes)
+  const specs = useSpecStore((s) => s.specs)
   const [code, setCode] = useState('')
   const [yearGroup, setYearGroup] = useState('')
   const [subject, setSubject] = useState(subjects[0] ?? '')
@@ -58,6 +60,19 @@ export function ClassesEditor() {
                   ))}
                 </select>
               </label>
+              {specs.length > 0 && (
+                <label className={styles.inlineSelect}>
+                  <span className={ui.visuallyHidden}>Specification for {c.code}</span>
+                  <select value={c.specId ?? ''} onChange={(e) => void saveClass({ ...c, specId: e.target.value || undefined })}>
+                    <option value="">No specification</option>
+                    {specs.map((sp) => (
+                      <option key={sp.id} value={sp.id}>
+                        {specLabel(sp)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               <label className={styles.inlineSelect}>
                 <span className={ui.visuallyHidden}>Theme for {c.code}’s resources</span>
                 <select

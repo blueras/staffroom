@@ -76,7 +76,9 @@ export async function extractPdf(data: ArrayBuffer): Promise<Extracted> {
   for (let i = 1; i <= Math.min(pdf.numPages, MAX_PDF_PAGES); i++) {
     const page = await pdf.getPage(i)
     const content = await page.getTextContent()
-    pages.push(content.items.map((it) => ('str' in it ? it.str : '')).join(' ').replace(/\s+/g, ' ').trim())
+    // Keep the document's own line breaks (pdf.js marks them with hasEOL).
+    const text = content.items.map((it) => ('str' in it ? it.str + (it.hasEOL ? '\n' : ' ') : '')).join('')
+    pages.push(text.split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n'))
   }
   let thumbnail: Blob | undefined
   try {

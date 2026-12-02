@@ -32,7 +32,7 @@ describe('setup wizard', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next' }))
 
     // Step 3: no spec files yet, explained honestly.
-    expect(await screen.findByText(/No exam specifications have been added/)).toBeInTheDocument()
+    expect(await screen.findByText(/None added yet/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Skip this step' }))
 
     // Step 4: a class and one timetabled lesson.

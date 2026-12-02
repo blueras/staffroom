@@ -48,8 +48,10 @@ are fully themeable. It keeps itself up to date (bank holidays now, spec changes
 2. **Only topic and spec text goes to AI.** Never send notes, class codes, timetable, calendar contents or
    anything personal. Every AI call goes through one `sanitiseForAI()` gate, with unit tests.
 3. **AI output is always a draft**, labelled "AI draft" until the teacher approves it. Never auto-send anything.
-4. **Never invent curriculum content.** Spec points come only from JSON files in `public/data/specs/` that the
-   owner supplies from official exam board documents. If one is missing, say so; don't make one up.
+4. **Never invent curriculum content.** Spec points come only from official exam board documents: JSON files in
+   `public/data/specs/`, or specs the user adds in the app (Specifications page) from the official PDF/Word/text,
+   which they check before saving. If one is missing, say so; don't make one up. AI may write teaching content
+   for chosen points but never creates spec points or references.
 5. **Only legal images.** Use bundled icon sets or free-licence images with the credit stored and added
    automatically. Never hotlink random web images.
 6. **Board-safe presenting.** Nothing private (notes, app menus, other windows' content) is shown on the board view.
@@ -393,3 +395,13 @@ on the live site.
   window on the second screen when permitted.
 - 2026-12: **Brief/wrap-up**: cards and notifications on school days only; notifications fire within 30 minutes after
   the set time, once a day, only while the app is open. Dismissed/notified dates live in `meta`.
+- 2026-12: **Specs in the app + Create from spec** (v0.10.0, owner asked for "general content from the spec").
+  Rule 4 updated: besides bundled `public/data/specs/*.json`, users add specs on the Specifications page by uploading
+  the official PDF/Word file or pasting text; `parseSpecText()` keeps the document's own references and wording
+  (1, 1.1, 1.1.1, 3.1a, (a)…; later duplicates win, e.g. contents list then content), and the user reviews/edits before
+  saving. Stored in the `specs` table (Dexie v5, included in backups); shareable as `.json`. Classes have `specId`;
+  lessons and resources store spec point ids as `"<specId>:<ref>"`. `#/create` makes lesson / worksheet / quiz /
+  starter / homework / knowledge organiser at standard, easy-language (EAL/SEN) or stretch level. AI task
+  `spec-content` sends only qualification name, chosen point wording, the options and an optional subject "focus"
+  (sanitised); one JSON schema (`Generated`) for every kind, turned into slides + sheet. Without AI, "Make an
+  outline" builds a structure using only the spec wording plus fixed scaffolding (tested to contain nothing else).

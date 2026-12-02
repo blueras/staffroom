@@ -3,12 +3,14 @@
  * Each task has an allow-list of fields; everything else is dropped. Text is scrubbed of
  * class codes, the user's name, email addresses, phone numbers and web links, and kept short.
  */
-export type AiTask = 'emergency-lesson' | 'feedback' | 'test'
+export type AiTask = 'emergency-lesson' | 'feedback' | 'spec-content' | 'test'
 
 const ALLOWED: Record<AiTask, string[]> = {
   'emergency-lesson': ['topic', 'keywords', 'lessonMinutes'],
   // Mistakes and strengths are descriptions of the subject ("thinks 1 + 1 = 2 in binary"), never names.
   feedback: ['topic', 'assessment', 'strengths', 'mistakes'],
+  // Spec wording (from official documents) and what to make: no class, pupil or personal details.
+  'spec-content': ['qualification', 'specPoints', 'kind', 'level', 'lessonMinutes', 'questionCount', 'focus'],
   test: ['topic'],
 }
 

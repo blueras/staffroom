@@ -13,6 +13,7 @@ import type {
   AiProvider,
 } from './types'
 import type { Theme } from '../features/themes/types'
+import type { Spec } from '../features/specs/types'
 
 /**
  * The on-device database (IndexedDB via Dexie).
@@ -37,6 +38,8 @@ export class StaffroomDB extends Dexie {
   aiProviders!: Table<AiProvider, string>
   /** Device-only: cached AI answers by task + input hash. */
   aiCache!: Table<{ key: string; value: unknown; createdAt: string }, string>
+  /** Specifications the user added from official documents (bundled ones are read from the site). */
+  specs!: Table<Spec, string>
 
   constructor(name = 'staffroom') {
     super(name)
@@ -64,6 +67,10 @@ export class StaffroomDB extends Dexie {
       resourceVersions: 'id, resourceId',
       aiProviders: 'id, priority',
       aiCache: 'key',
+    })
+    // v5: specifications the user adds in the app (copied from official exam board documents).
+    this.version(5).stores({
+      specs: 'id, board, code',
     })
   }
 }

@@ -86,7 +86,11 @@ export function ResourceDetail({ resource: r, onClose }: { resource: Resource; o
             ))}
           </fieldset>
         )}
-        <p className={ui.hint}>Spec points can be linked once your exam board specifications have been added.</p>
+        {r.specPointIds.length > 0 ? (
+          <p className={ui.hint}>Spec points: {r.specPointIds.map((id) => id.split(':').pop()).join(', ')}</p>
+        ) : (
+          <p className={ui.hint}>No spec points linked. Resources made with “Create from spec” are linked automatically.</p>
+        )}
 
         {isMade(r) && (
           <>
