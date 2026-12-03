@@ -18,7 +18,7 @@ interface Draft {
 
 const emptyDraft: Draft = { board: '', qualification: '', code: '', version: '', points: [] }
 
-export function SpecsPage() {
+export function SpecsPage({ embedded = false }: { embedded?: boolean }) {
   const { specs, add, remove } = useSpecStore()
   const [text, setText] = useState('')
   const [draft, setDraft] = useState<Draft | null>(null)
@@ -72,10 +72,12 @@ export function SpecsPage() {
     draft && setDraft({ ...draft, points: draft.points.map((p, j) => (j === i ? { ...p, ...changes } : p)) })
 
   return (
-    <section aria-labelledby="specs-heading" className={styles.page}>
-      <PageHeading>
-        <span id="specs-heading">Specifications</span>
-      </PageHeading>
+    <section aria-labelledby={embedded ? undefined : 'specs-heading'} aria-label={embedded ? 'Specifications' : undefined} className={styles.page}>
+      {!embedded && (
+        <PageHeading>
+          <span id="specs-heading">Specifications</span>
+        </PageHeading>
+      )}
       <p className={ui.muted}>
         Add the specifications you teach, copied from the official exam board documents. Staffroom uses their exact words
         and references to make lessons and resources. It never makes spec points up.
@@ -184,8 +186,8 @@ export function SpecsPage() {
                   <button type="button" className={ui.quiet} aria-expanded={viewing === s.id} onClick={() => setViewing(viewing === s.id ? null : s.id)}>
                     {viewing === s.id ? 'Hide points' : 'Show points'}
                   </button>
-                  <a className={ui.secondary} href={`#/create?spec=${encodeURIComponent(s.id)}`}>
-                    Create from this
+                  <a className={ui.secondary} href={`#/curriculum?spec=${encodeURIComponent(s.id)}`}>
+                    Explore and make
                   </a>
                   <button type="button" className={ui.quiet} onClick={() => downloadTextFile(`${specLabel(s)}.json`, specFile(s), 'application/json')}>
                     Share as a file

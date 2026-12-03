@@ -1,0 +1,148 @@
+.page {
+  max-width: 1180px;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.explore {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.summary {
+  margin: 0;
+}
+
+.progress {
+  display: flex;
+  height: 12px;
+  overflow: hidden;
+  background: var(--colour-border);
+  border-radius: 999px;
+}
+
+.progressTaught {
+  background: var(--colour-accent);
+}
+
+.progressPlanned {
+  background: var(--colour-accent-light);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
+  gap: var(--space-3);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.points {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2);
+  max-height: 70vh;
+  overflow: auto;
+  background: var(--colour-surface);
+  border: var(--border-width) solid var(--colour-border);
+  border-radius: var(--radius);
+}
+
+.point {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-1);
+  border-bottom: var(--border-width) solid var(--colour-border);
+}
+
+.pointLabel {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding-top: 10px;
+  cursor: pointer;
+}
+
+.pointLabel input {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  accent-color: var(--colour-primary);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font-size: var(--font-size-caption);
+}
+
+.cover_taught,
+.band_secure {
+  font-weight: 700;
+  color: var(--colour-accent);
+}
+
+.cover_planned,
+.band_developing {
+  font-weight: 700;
+  color: var(--colour-muted);
+}
+
+.cover_none,
+.band_gap {
+  font-weight: 700;
+  color: var(--colour-warn);
+}
+
+.panel {
+  position: sticky;
+  top: var(--space-3);
+}
+
+.panelHeading {
+  margin: 0 0 var(--space-1);
+  font-size: 1rem;
+  color: var(--colour-primary);
+}
+
+.makeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: var(--space-2);
+}
+
+.blockHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-2);
+}
+
+.blockHead > label {
+  flex: 1;
+}
+
+.blockPoints {
+  margin: 0;
+  padding-left: 1.4em;
+  display: grid;
+  gap: var(--space-1);
+}
