@@ -69,6 +69,24 @@ export async function buildDocx(sheet: Sheet, theme: ExportTheme): Promise<Blob>
             }),
             para(''),
           ]
+        case 'chart':
+          // Word gets the numbers as a table (with a text bar), which prints clearly anywhere.
+          return [
+            para(b.title, { bold: true, color: hex(c.primary) }),
+            new d.Table({
+              width: { size: 100, type: d.WidthType.PERCENTAGE },
+              rows: b.labels.map(
+                (l, i) =>
+                  new d.TableRow({
+                    children: [
+                      new d.TableCell({ children: [para(l)] }),
+                      new d.TableCell({ children: [para(`${'█'.repeat(Math.round((b.values[i] ?? 0) / 10))} ${Math.round(b.values[i] ?? 0)}%`, { color: hex(c.primary) })] }),
+                    ],
+                  }),
+              ),
+            }),
+            para(''),
+          ]
         default:
           return []
       }

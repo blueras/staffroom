@@ -47,6 +47,8 @@ function Morning({ date, onDone }: { date: string; onDone: () => void }) {
   const settings = useSettingsStore((s) => s.settings)
   const planner = usePlannerStore()
   const b = morningBrief(date, settings, planner)
+  // Nothing in the day yet (e.g. no timetable): nothing to brief.
+  if (!b.lessons.length && !b.duties.length && !b.deadlines.length) return null
   return (
     <section className={styles.card} aria-labelledby="brief-heading">
       <h2 id="brief-heading" className={styles.heading}>

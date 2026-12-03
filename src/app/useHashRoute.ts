@@ -8,6 +8,9 @@ export type Route =
   | 'calendar'
   | 'library'
   | 'create'
+  | 'curriculum'
+  | 'assess'
+  | 'report'
   | 'specs'
   | 'emergency'
   | 'feedback'
@@ -15,7 +18,7 @@ export type Route =
   | 'board'
   | 'themes'
   | 'settings'
-const ROUTES: Route[] = ['today', 'setup', 'planner', 'timetable', 'calendar', 'library', 'create', 'specs', 'emergency', 'feedback', 'present', 'board', 'themes', 'settings']
+const ROUTES: Route[] = ['today', 'setup', 'planner', 'timetable', 'calendar', 'library', 'create', 'curriculum', 'assess', 'report', 'specs', 'emergency', 'feedback', 'present', 'board', 'themes', 'settings']
 
 function read(): Route {
   const name = window.location.hash.replace(/^#\/?/, '').split('?')[0]

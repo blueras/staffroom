@@ -136,6 +136,11 @@ function CreateForm({ params }: { params: URLSearchParams }) {
       <PageHeading>
         <span id="create-heading">Create from a specification</span>
       </PageHeading>
+      <div className={ui.row}>
+        <a className={ui.quiet} href={`#/curriculum?spec=${encodeURIComponent(specId)}${classId ? `&classId=${classId}` : ''}`}>
+          ‹ Back to Curriculum
+        </a>
+      </div>
 
       <div className={ui.card}>
         <div className={styles.row}>

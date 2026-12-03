@@ -1,6 +1,16 @@
 /** "What's new" entries shown on Today after an update. Newest first. Plain, short, British English. */
 export const CHANGELOG: { version: string; items: string[] }[] = [
   {
+    version: '0.11.0',
+    items: [
+      'Curriculum: one place for your specs. See what each class has been taught, your resources for each spec point, and make what’s missing.',
+      'Scheme of work: group spec points into half terms; the Planner suggests what’s next.',
+      'Assessments: map each question to spec points and skills, add class results (class averages only), and see charts, gaps and strategies.',
+      'Meeting report: a class-level summary as PowerPoint, Word or PDF in one click.',
+      'Search anything with Ctrl+K, and a tidier sidebar.',
+    ],
+  },
+  {
     version: '0.10.0',
     items: [
       'Two-week timetables: call them Week 1/2, A/B or your own names, say which week it is now, fill in either week first, and copy one week to the other.',

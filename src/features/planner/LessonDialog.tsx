@@ -9,6 +9,9 @@ import { go } from '../../app/useHashRoute'
 import { searchResources, useLibraryStore } from '../library/libraryStore'
 import { useSpecStore } from '../specs/specStore'
 import { specPointId } from '../create/make'
+import { useAssessStore } from '../assess/assessStore'
+import { coverage, nextInScheme } from '../curriculum/coverage'
+import { today as todayIso } from './dates'
 import type { ScheduleItem } from './schedule'
 
 interface Props {
@@ -28,6 +31,9 @@ export function LessonDialog({ date, item, onClose }: Props) {
   const [specPointIds, setSpecPointIds] = useState<string[]>(existing?.specPointIds ?? [])
   const [findPoint, setFindPoint] = useState('')
   const spec = useSpecStore((s) => s.specs.find((x) => x.id === item.schoolClass?.specId))
+  const scheme = useAssessStore((s) => s.schemes.find((x) => x.classId === item.schoolClass?.id && x.specId === spec?.id))
+  const allLessons = usePlannerStore((s) => s.lessons)
+  const next = spec && scheme ? nextInScheme(scheme, coverage(spec, allLessons, [], todayIso(), item.schoolClass?.id)) : undefined
   const [find, setFind] = useState('')
   const resources = useLibraryStore((s) => s.resources)
   const linked = resourceIds.map((id) => resources.find((r) => r.id === id)).filter((r) => r !== undefined)
@@ -89,6 +95,16 @@ export function LessonDialog({ date, item, onClose }: Props) {
         {spec && (
           <fieldset className={ui.plainFieldset}>
             <legend className={ui.subheading}>Spec points</legend>
+            {next && !specPointIds.includes(specPointId(spec.id, next.ref)) && (
+              <div className={ui.row}>
+                <span className={ui.hint}>
+                  Next in your scheme ({next.block}): {next.ref} {spec.points.find((p) => p.ref === next.ref)?.title.slice(0, 60)}
+                </span>
+                <button type="button" className={ui.chip} onClick={() => setSpecPointIds([...specPointIds, specPointId(spec.id, next.ref)])}>
+                  + Add {next.ref}
+                </button>
+              </div>
+            )}
             <div className={ui.row}>
               {specPointIds.map((id) => (
                 <button key={id} type="button" className={ui.chip} aria-pressed onClick={() => setSpecPointIds(specPointIds.filter((x) => x !== id))}>
