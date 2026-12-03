@@ -405,3 +405,9 @@ on the live site.
   `spec-content` sends only qualification name, chosen point wording, the options and an optional subject "focus"
   (sanitised); one JSON schema (`Generated`) for every kind, turned into slides + sheet. Without AI, "Make an
   outline" builds a structure using only the spec wording plus fixed scaffolding (tested to contain nothing else).
+- 2026-12: **Week names and "which week is it?"** Schools say Week 1/2, A/B or their own names, so
+  `settings.weekLabels` ({A, B}, presets "1/2" and "A/B" or custom) is used for every label via `weekName()`;
+  internally weeks stay `'A' | 'B'`. Instead of asking for "a date in Week A", the Week pattern card asks "Which week is
+  it this week?" and `referenceFor()` works out `weekAStartDate` (respecting "holiday weeks don't count"). The
+  timetable grid opens on the current week (either week can be filled first) and can copy one week to the other.
+  Week settings live only on the Timetable page (Settings links there) and Settings' Save no longer touches them.

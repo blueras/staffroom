@@ -1,3 +1,4 @@
+import { weekName } from '../planner/weeks'
 import { useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { newSince } from '../../app/changelog'
 import { PageHeading } from '../../ui/Heading'
@@ -199,7 +200,7 @@ export function TodayPage() {
           </PageHeading>
           <p className={styles.date}>
             {formatDay(now)}
-            {day.week && <span className={styles.badge}>Week {day.week}</span>}
+            {day.week && <span className={styles.badge}>{weekName(day.week, settings.weekLabels)}</span>}
           </p>
         </div>
         <div className={styles.headerSide}>

@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { PageHeading } from '../../ui/Heading'
 import type { SettingsInput } from '../../data/settings'
-import type { BankHolidayRegion, EmailProvider, Phase, TimetableMode } from '../../data/types'
+import type { BankHolidayRegion, EmailProvider, Phase } from '../../data/types'
 import { requestPersistentStorage, type PersistState } from '../../platform/storage'
 import { useSettingsStore } from './settingsStore'
 import styles from './SettingsPage.module.css'
@@ -54,7 +54,16 @@ export function SettingsPage() {
       .filter(Boolean)
     try {
       // Theme and font choices are managed on the Themes page, so leave them as they are.
-      const { appThemeId: _a, defaultResourceThemeId: _r, extraGoogleFonts: _f, ...fields } = draft
+      const {
+        appThemeId: _a,
+        defaultResourceThemeId: _r,
+        extraGoogleFonts: _f,
+        timetableMode: _t,
+        weekAStartDate: _w,
+        weekABSkipsHolidays: _h,
+        weekLabels: _l,
+        ...fields
+      } = draft
       await updateSettings({ ...fields, subjects })
       setSaveState('saved')
     } catch {
@@ -168,27 +177,7 @@ export function SettingsPage() {
 
         <fieldset className={styles.group}>
           <legend>Calendar</legend>
-          <label className={styles.field}>
-            <span>Timetable</span>
-            <select
-              value={draft.timetableMode}
-              onChange={(e) => update('timetableMode', e.target.value as TimetableMode)}
-            >
-              <option value="weekly">Same every week</option>
-              <option value="weekAB">Week A and Week B</option>
-            </select>
-          </label>
-          {draft.timetableMode === 'weekAB' && (
-            <label className={styles.field}>
-              <span>A date in a Week A</span>
-              <span className={styles.hint}>Any Monday that starts a Week A. Staffroom works out the rest.</span>
-              <input
-                type="date"
-                value={draft.weekAStartDate ?? ''}
-                onChange={(e) => update('weekAStartDate', e.target.value || undefined)}
-              />
-            </label>
-          )}
+          <p className={styles.hint}>Week 1/2 or A/B: set it up under <a href="#/timetable">Timetable</a> → Week pattern.</p>
           <label className={styles.field}>
             <span>Bank holidays for</span>
             <select
