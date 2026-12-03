@@ -1,3 +1,4 @@
+import { weekName } from './weeks'
 import { useMemo, useState } from 'react'
 import { PageHeading } from '../../ui/Heading'
 import ui from '../../ui/controls.module.css'
@@ -53,7 +54,7 @@ export function PlannerPage() {
         </div>
         <p className={styles.weekLabel} aria-live="polite">
           Week of {formatShortDay(parseISODate(weekStart))}
-          {week && <span className={styles.weekBadge}>Week {week}</span>}
+          {week && <span className={styles.weekBadge}>{weekName(week, settings.weekLabels)}</span>}
         </p>
       </div>
 

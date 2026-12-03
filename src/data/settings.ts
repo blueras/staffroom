@@ -16,6 +16,7 @@ export const DEFAULT_SETTINGS: Settings = {
   defaultResourceThemeId: 'plum-olive',
   timetableMode: 'weekly',
   weekABSkipsHolidays: false,
+  weekLabels: { A: 'A', B: 'B' },
   bankHolidayRegion: 'england-and-wales',
   extraGoogleFonts: [],
   periods: [
@@ -41,6 +42,7 @@ export async function loadSettings(database: StaffroomDB): Promise<Settings> {
     ...DEFAULT_SETTINGS,
     ...stored,
     workingHours: { ...DEFAULT_SETTINGS.workingHours, ...stored?.workingHours },
+    weekLabels: { ...DEFAULT_SETTINGS.weekLabels, ...stored?.weekLabels },
   }
 }
 

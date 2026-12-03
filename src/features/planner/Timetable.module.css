@@ -58,6 +58,7 @@
 .grid {
   width: 100%;
   min-width: 640px;
+  table-layout: fixed;
   border-collapse: separate;
   border-spacing: 4px;
 }
@@ -66,6 +67,10 @@
   text-align: left;
   font-size: var(--font-size-caption);
   color: var(--colour-muted);
+}
+
+.grid thead th:first-child {
+  width: 90px;
 }
 
 .grid tbody th {

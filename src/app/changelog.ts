@@ -3,6 +3,7 @@ export const CHANGELOG: { version: string; items: string[] }[] = [
   {
     version: '0.10.0',
     items: [
+      'Two-week timetables: call them Week 1/2, A/B or your own names, say which week it is now, fill in either week first, and copy one week to the other.',
       'Specifications: add any exam board spec from its PDF, Word file or pasted text.',
       'Create from spec: lessons, worksheets, quizzes, starters, homework and knowledge organisers for the spec points you choose, with easy-language and stretch versions.',
       'Link spec points to classes and lessons.',

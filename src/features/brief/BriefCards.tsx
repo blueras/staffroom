@@ -1,3 +1,4 @@
+import { weekName } from '../planner/weeks'
 import { useEffect, useState } from 'react'
 import { go } from '../../app/useHashRoute'
 import { getMeta, setMeta } from '../../data/meta'
@@ -98,7 +99,7 @@ function WrapUp({ date, onDone }: { date: string; onDone: () => void }) {
         <>
           <h3 className={ui.subheading}>
             {formatDay(parseISODate(next.date))}
-            {next.week && ` (Week ${next.week})`}
+            {next.week && ` (${weekName(next.week, settings.weekLabels)})`}
           </h3>
           {nextLessons.length === 0 ? (
             <p className={ui.muted}>No lessons.</p>

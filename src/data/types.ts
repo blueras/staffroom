@@ -27,6 +27,8 @@ export interface Settings {
   weekAStartDate?: string // ISO date, e.g. "2026-09-07"
   /** If true, weeks with no school days (holidays) don't count towards the A/B rotation. */
   weekABSkipsHolidays: boolean
+  /** What the school calls its two weeks, e.g. { A: '1', B: '2' } or { A: 'Blue', B: 'Gold' }. */
+  weekLabels: { A: string; B: string }
   bankHolidayRegion: BankHolidayRegion
   /** Google Fonts the user added by name; fetched once, then cached for offline use. */
   extraGoogleFonts: string[]
