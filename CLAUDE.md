@@ -44,9 +44,12 @@ are fully themeable. It keeps itself up to date (bank holidays now, spec changes
 
 1. **No pupil data, ever.** No fields for pupil names, pupil work, per-pupil grades, photos or anything
    identifying. Classes are codes (e.g. `10D`, `12CS`). Mark tracking is class-level averages per topic only.
+   Pasted marks are averaged in memory and the rows discarded at once (owner-approved "paste, then forget").
    If a feature seems to need pupil data, stop and ask.
 2. **Only topic and spec text goes to AI.** Never send notes, class codes, timetable, calendar contents or
    anything personal. Every AI call goes through one `sanitiseForAI()` gate, with unit tests.
+   Owner-approved exceptions (Dec 2026): whole-class feedback's mistake/strength bullets, and class-level
+   percentages per spec point and skill for assessment strategies (never names or class codes).
 3. **AI output is always a draft**, labelled "AI draft" until the teacher approves it. Never auto-send anything.
 4. **Never invent curriculum content.** Spec points come only from official exam board documents: JSON files in
    `public/data/specs/`, or specs the user adds in the app (Specifications page) from the official PDF/Word/text,
@@ -121,8 +124,11 @@ Keep it simple; add Dexie migrations when it changes.
   topic, specPointIds[], themeId, content (JSON), sourceFileName?, version, createdAt, updatedAt, aiDraft,
   imageCredits[]. Large binaries (images, original files) go in a separate `files` table as Blobs.
 - **tasks**: id, title, due?, done, linkedLessonId?.
-- **specs** (read-only, from `public/data/specs/*.json`): id, board, qualification, code, version,
+- **specs** (bundled `public/data/specs/*.json` or added in the app): id, board, qualification, code, version,
   points [{id, ref, title, parentRef?}].
+- **assessments**: id, title, specId?, questions [{id, label, maxMarks, specRefs[], skill}].
+- **classResults** (class-level only): id, assessmentId, classId, date, averages {questionId: mark}, sat?, method.
+- **schemes**: id, classId, specId, blocks [{id, name, refs[]}].
 - **themes**: see §7.
 
 No table may contain pupil-level data.
@@ -411,3 +417,17 @@ on the live site.
   it this week?" and `referenceFor()` works out `weekAStartDate` (respecting "holiday weeks don't count"). The
   timetable grid opens on the current week (either week can be filled first) and can copy one week to the other.
   Week settings live only on the Timetable page (Settings links there) and Settings' Save no longer touches them.
+- 2026-12: **Curriculum, assessments and search** (v0.11.0, owner asked to combine spec features and for test/data
+  analysis). Owner decisions: results enter either as typed class averages or "paste, then forget" (`summarisePaste()`
+  ignores text columns, returns only per-column averages and a row count; the textarea is cleared at once); AI
+  strategies may see class percentages per spec point/skill plus spec wording (`assessment-strategies` task);
+  feedback AI stays as is. Dexie v6: `assessments`, `classResults` (schema test pins its fields to class-level ones),
+  `schemes`, all backed up. `#/curriculum` merges Specifications (tab) and Create (opened from "Make" buttons) with
+  coverage per class (lesson spec tags: taught = past date or status taught; headings roll up from leaves), test
+  strength per point (`latestStrength`) and a scheme-of-work editor (suggest = leaves in spec order over six half
+  terms; Planner's lesson dialog suggests `nextInScheme`). `#/assess`: question maps (marks, spec refs, skill),
+  results entry, analysis (by question/spec point/skill; marks split evenly across a question's refs; bands ≥70
+  secure, ≥40 developing, else gap, always with ✓ ○ ! words), built-in strategies by skill and band, follow-ups.
+  `#/report`: class-level meeting report (overview, per-class charts, strengths, gaps, next steps). New content
+  block `chart` (SVG on screen/print, real chart in .pptx, table in .docx). Sidebar grouped (Plan/Teach/You); Ctrl+K
+  command palette searches pages, classes, spec points, resources and tests.

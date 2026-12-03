@@ -17,13 +17,14 @@ import { buildFeedback, draftFeedbackWithAi, lines, type FeedbackInput, type Mis
 import styles from './Feedback.module.css'
 
 export function FeedbackPage() {
-  const editId = useHashParams().get('id')
+  const params = useHashParams()
+  const editId = params.get('id')
   const existing = useLibraryStore((s) => s.resources.find((r) => r.id === editId))
   if (editId && !existing) return <p role="status">Loading…</p>
-  return <FeedbackEditor key={existing?.id ?? 'new'} existing={existing} />
+  return <FeedbackEditor key={existing?.id ?? 'new'} existing={existing} prefill={editId ? undefined : params} />
 }
 
-function FeedbackEditor({ existing }: { existing?: Resource }) {
+function FeedbackEditor({ existing, prefill }: { existing?: Resource; prefill?: URLSearchParams }) {
   const saved = existing ? ((existing.content as MadeContent).input as FeedbackInput & { classId?: string }) : undefined
 
   const classes = usePlannerStore((s) => s.classes)
@@ -32,11 +33,15 @@ function FeedbackEditor({ existing }: { existing?: Resource }) {
   const providers = useAiStore((s) => s.providers)
   const saveMade = useLibraryStore((s) => s.saveMade)
 
-  const [classId, setClassId] = useState(existing?.classIds[0] ?? '')
-  const [assessment, setAssessment] = useState(saved?.assessment ?? '')
-  const [topic, setTopic] = useState(saved?.topic ?? '')
+  const [classId, setClassId] = useState(existing?.classIds[0] ?? prefill?.get('classId') ?? '')
+  const [assessment, setAssessment] = useState(saved?.assessment ?? prefill?.get('assessment') ?? '')
+  const [topic, setTopic] = useState(saved?.topic ?? prefill?.get('topic') ?? '')
   const [strengths, setStrengths] = useState(saved?.strengths.join('\n') ?? '')
-  const [ms, setMs] = useState<Misconception[]>(saved?.misconceptions ?? [{ mistake: '', correction: '' }])
+  // From an assessment analysis: start with the weakest spec points, for the teacher to turn into mistakes.
+  const gaps = prefill?.get('gaps')?.split('|').filter(Boolean) ?? []
+  const [ms, setMs] = useState<Misconception[]>(
+    saved?.misconceptions ?? (gaps.length ? gaps.map((g) => ({ mistake: `Weak area: ${g}`, correction: '' })) : [{ mistake: '', correction: '' }]),
+  )
   const [modelQuestion, setModelQuestion] = useState(saved?.modelQuestion ?? '')
   const [modelAnswer, setModelAnswer] = useState(saved?.modelAnswer ?? '')
   const [fixIt, setFixIt] = useState(saved?.fixIt.join('\n') ?? '')

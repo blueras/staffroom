@@ -4,6 +4,7 @@ import { themeToCssVars } from '../features/themes/applyTheme'
 import type { FontInfo } from '../features/themes/fonts'
 import type { Theme } from '../features/themes/types'
 import styles from './ContentViews.module.css'
+import { BarChart } from './BarChart'
 
 /** Wraps content in a theme's tokens, so a resource can look different from the app. */
 export function Themed({ theme, extraFonts, children, className }: { theme: Theme; extraFonts?: FontInfo[]; children: ReactNode; className?: string }) {
@@ -77,6 +78,8 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                 </tbody>
               </table>
             )
+          case 'chart':
+            return <BarChart key={i} title={b.title} labels={b.labels} values={b.values} />
           default:
             return null
         }

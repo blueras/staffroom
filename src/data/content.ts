@@ -9,6 +9,8 @@ export type Block =
   | { type: 'lines'; count: number }
   | { type: 'table'; rows: string[][]; header?: boolean }
   | { type: 'callout'; text: string }
+  /** Horizontal bar chart of percentages (0–100). Labels always show the value too. */
+  | { type: 'chart'; title: string; labels: string[]; values: number[] }
 
 export interface Slide {
   title: string
@@ -62,6 +64,8 @@ export function blockText(b: Block): string {
       return b.items.join('\n')
     case 'table':
       return b.rows.map((r) => r.join(' | ')).join('\n')
+    case 'chart':
+      return [b.title, ...b.labels.map((l, i) => `${l}: ${b.values[i]}%`)].join('\n')
     default:
       return ''
   }

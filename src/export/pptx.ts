@@ -77,7 +77,8 @@ export async function buildPptx(title: string, slides: Slide[], theme: ExportThe
 
     let y = 1.6
     const table = sl.blocks.find((b) => b.type === 'table')
-    const textBlocks = sl.blocks.filter((b) => b.type !== 'table')
+    const chart = sl.blocks.find((b) => b.type === 'chart')
+    const textBlocks = sl.blocks.filter((b) => b.type !== 'table' && b.type !== 'chart')
     const callouts = textBlocks.filter((b) => b.type === 'callout')
     if (callouts.length) {
       for (const cb of callouts) {
@@ -104,6 +105,17 @@ export async function buildPptx(title: string, slides: Slide[], theme: ExportThe
         ),
         { x: 0.6, y, w: W - 1.2, fontSize: 16, fontFace: officeFont(theme.fonts.body), border: { type: 'solid', color: hex(c.border), pt: 1 } },
       )
+      y += table.rows.length * 0.42 + 0.2
+    }
+    if (chart && chart.type === 'chart') {
+      // A real PowerPoint chart, so it can be edited in PowerPoint.
+      s.addChart(pptx.ChartType.bar, [{ name: chart.title, labels: chart.labels, values: chart.values }], {
+        x: 0.6, y: Math.min(y, H - 2.6), w: W - 1.2, h: Math.max(2.4, H - y - 0.3), barDir: 'bar', chartColors: [hex(c.primary)],
+        showValue: true, dataLabelFormatCode: '0"%"', valAxisMaxVal: 100, valAxisMinVal: 0,
+        catAxisLabelFontFace: officeFont(theme.fonts.body), valAxisLabelFontFace: officeFont(theme.fonts.body),
+        catAxisLabelColor: hex(c.text), valAxisLabelColor: hex(c.muted), showTitle: true, title: chart.title,
+        titleFontFace: officeFont(theme.fonts.slide), titleColor: hex(c.primary), catAxisOrientation: 'minMax',
+      })
     }
     if (sl.reveal) {
       // The answer goes on the next slide so it isn't visible too early.

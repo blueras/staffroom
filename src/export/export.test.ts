@@ -67,3 +67,17 @@ describe('Word export', () => {
     expect(xml).toContain('Space Grotesk')
   })
 })
+
+describe('charts in exports', () => {
+  const chartSlide: Slide = { title: 'Results', blocks: [{ type: 'chart', title: 'By spec point', labels: ['1.1', '1.2'], values: [72, 38] }] }
+  it('becomes a real chart in PowerPoint', async () => {
+    const blob = await buildPptx('Report', [chartSlide], calm)
+    const zip = await JSZip.loadAsync(await blob.arrayBuffer())
+    expect(Object.keys(zip.files).some((n) => /^ppt\/charts\/chart\d+\.xml$/.test(n))).toBe(true)
+  })
+  it('becomes a table in Word', async () => {
+    const xml = await unzipText(await buildDocx({ title: 'R', sections: [{ heading: 'Data', blocks: chartSlide.blocks }] }, calm), /^word\/document\.xml$/)
+    expect(xml).toContain('By spec point')
+    expect(xml).toContain('72%')
+  })
+})

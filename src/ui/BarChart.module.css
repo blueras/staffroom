@@ -1,0 +1,79 @@
+.chart {
+  margin: 0 0 1em;
+}
+
+.title {
+  margin-bottom: 0.4em;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--colour-primary);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.label {
+  width: 30%;
+  padding: 0.2em 0.6em 0.2em 0;
+  text-align: left;
+  font-weight: 400;
+  vertical-align: middle;
+}
+
+.barCell {
+  width: 50%;
+  padding: 0.2em 0;
+  vertical-align: middle;
+}
+
+.track {
+  display: block;
+  height: 1em;
+  background: var(--colour-primary-tint);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Bands differ in lightness as well as hue, and always come with a symbol and a word. */
+.secure {
+  background: var(--colour-accent);
+}
+
+.developing {
+  background: var(--colour-primary);
+  opacity: 0.55;
+}
+
+.gap {
+  background: var(--colour-warn);
+}
+
+.value {
+  width: 20%;
+  padding: 0.2em 0 0.2em 0.6em;
+  white-space: nowrap;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.bandText {
+  font-weight: 400;
+  font-size: 0.85em;
+  color: var(--colour-muted);
+}
+
+@media print {
+  .track,
+  .bar {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

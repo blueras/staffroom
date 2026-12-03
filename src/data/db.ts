@@ -14,6 +14,7 @@ import type {
 } from './types'
 import type { Theme } from '../features/themes/types'
 import type { Spec } from '../features/specs/types'
+import type { Assessment, ClassResult, Scheme } from '../features/assess/types'
 
 /**
  * The on-device database (IndexedDB via Dexie).
@@ -40,6 +41,11 @@ export class StaffroomDB extends Dexie {
   aiCache!: Table<{ key: string; value: unknown; createdAt: string }, string>
   /** Specifications the user added from official documents (bundled ones are read from the site). */
   specs!: Table<Spec, string>
+  /** Tests and their question-to-spec-point maps. */
+  assessments!: Table<Assessment, string>
+  /** Class-level results only: averages per question. Never pupil-level. */
+  classResults!: Table<ClassResult, string>
+  schemes!: Table<Scheme, string>
 
   constructor(name = 'staffroom') {
     super(name)
@@ -71,6 +77,12 @@ export class StaffroomDB extends Dexie {
     // v5: specifications the user adds in the app (copied from official exam board documents).
     this.version(5).stores({
       specs: 'id, board, code',
+    })
+    // v6: assessments (question maps), class-level results and schemes of work.
+    this.version(6).stores({
+      assessments: 'id, specId, updatedAt',
+      classResults: 'id, assessmentId, classId, date',
+      schemes: 'id, classId, specId',
     })
   }
 }

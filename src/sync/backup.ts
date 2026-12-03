@@ -15,6 +15,9 @@ export const BACKUP_TABLES = [
   'themes',
   'resourceVersions',
   'specs',
+  'assessments',
+  'classResults',
+  'schemes',
 ] as const
 
 /** Tables whose records carry a `blob`. Blobs are saved as separate files next to the backup. */
